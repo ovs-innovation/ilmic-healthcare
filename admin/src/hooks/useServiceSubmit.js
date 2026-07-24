@@ -12,6 +12,8 @@ const useServiceSubmit = (id) => {
   const { isDrawerOpen, closeDrawer, setIsUpdate, lang } = useContext(SidebarContext);
   const [resData, setResData] = useState({});
   const [imageUrl, setImageUrl] = useState("");
+  const [serviceImageUrl, setServiceImageUrl] = useState("");
+  const [tagline, setTagline] = useState("");
   const [language, setLanguage] = useState("en");
   const [published, setPublished] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -28,7 +30,7 @@ const useServiceSubmit = (id) => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = async ({ name, description, group }) => {
+  const onSubmit = async ({ name, description, group, tagline: inputTagline }) => {
     try {
       if (isUploading) {
         notifyError("Please wait for image uploads to finish.");
@@ -58,7 +60,9 @@ const useServiceSubmit = (id) => {
         },
         slug: name.toLowerCase().replace(/[^A-Z0-9]+/gi, "-"),
         group: group || "Other",
+        tagline: inputTagline || tagline || "",
         icon: imageUrl,
+        image: serviceImageUrl,
         status: published ? "show" : "hide",
       };
 
@@ -97,8 +101,11 @@ const useServiceSubmit = (id) => {
         name: "",
         description: "",
         group: "",
+        tagline: "",
       });
       setImageUrl("");
+      setServiceImageUrl("");
+      setTagline("");
       setPublished(true);
       clearErrors("name");
       setLanguage(lang);
@@ -113,7 +120,10 @@ const useServiceSubmit = (id) => {
             setValue("name", res.name[language ? language : "en"]);
             setValue("description", res.description[language ? language : "en"]);
             setValue("group", res.group);
-            setImageUrl(res.icon);
+            setValue("tagline", res.tagline || "");
+            setTagline(res.tagline || "");
+            setImageUrl(res.icon || "");
+            setServiceImageUrl(res.image || "");
             setPublished(res.status === "show");
           }
         } catch (err) {
@@ -130,6 +140,10 @@ const useServiceSubmit = (id) => {
     errors,
     imageUrl,
     setImageUrl,
+    serviceImageUrl,
+    setServiceImageUrl,
+    tagline,
+    setTagline,
     published,
     setPublished,
     isSubmitting,

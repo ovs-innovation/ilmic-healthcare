@@ -88,6 +88,7 @@ const Services = () => {
           <Table>
             <TableHeader>
               <tr>
+                <TableCell>Banner Image</TableCell>
                 <TableCell>Icon</TableCell>
                 <TableCell>Name</TableCell>
                 <TableCell>Group</TableCell>

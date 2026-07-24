@@ -18,9 +18,16 @@ const ServiceTable = ({ services, lang, handleUpdate, handleModalOpen }) => {
           <TableRow key={service._id}>
             <TableCell>
               <img
+                src={service.image || service.icon || "/visuals/service_medical_tourism.png"}
+                alt="banner"
+                className="w-16 h-10 object-cover rounded-lg border border-gray-200 shadow-sm"
+              />
+            </TableCell>
+            <TableCell>
+              <img
                 src={service.icon || "https://res.cloudinary.com/ahashim/image/upload/v1647291828/default_icon.png"}
                 alt="icon"
-                className="w-8 h-8 rounded-full"
+                className="w-8 h-8 rounded-full object-cover"
               />
             </TableCell>
             <TableCell>

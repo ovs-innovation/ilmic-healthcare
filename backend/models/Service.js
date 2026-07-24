@@ -19,7 +19,15 @@ const serviceSchema = new mongoose.Schema(
       required: false,
       default: "Other"
     },
+    tagline: {
+      type: String,
+      required: false,
+    },
     icon: {
+      type: String,
+      required: false,
+    },
+    image: {
       type: String,
       required: false,
     },

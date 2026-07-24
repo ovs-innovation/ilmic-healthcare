@@ -12,6 +12,7 @@ import {
   FiChevronDown,
   FiChevronRight,
 } from "react-icons/fi";
+import ServiceServices from "@services/ServiceServices";
 
 // ─── Service Data ────────────────────────────────────────────────────────────
 
@@ -199,9 +200,39 @@ function MegaMenuRightPanel({ service, onClose, onOpenConsultation }) {
 
 export function DesktopMegaMenu({ isOpen, onClose, onOpenConsultation }) {
   const router = useRouter();
+  const [servicesList, setServicesList] = useState(SERVICES);
   const [activeId, setActiveId] = useState(SERVICES[0].id);
   const [menuTop, setMenuTop] = useState(82);
-  const activeService = SERVICES.find((s) => s.id === activeId) || SERVICES[0];
+
+  useEffect(() => {
+    let isMounted = true;
+    ServiceServices.getShowingServices()
+      .then((res) => {
+        if (isMounted && res && Array.isArray(res) && res.length > 0) {
+          const merged = SERVICES.map((s) => {
+            const found = res.find(
+              (item) =>
+                item.slug === s.slug ||
+                (typeof item.name === "object" ? item.name?.en : item.name) === s.name
+            );
+            if (found && (found.image || found.tagline)) {
+              return {
+                ...s,
+                image: found.image || s.image,
+                tagline: found.tagline || s.tagline,
+                description: (typeof found.description === "object" ? found.description?.en : found.description) || s.description,
+              };
+            }
+            return s;
+          });
+          setServicesList(merged);
+        }
+      })
+      .catch(() => {});
+    return () => { isMounted = false; };
+  }, []);
+
+  const activeService = servicesList.find((s) => s.id === activeId) || servicesList[0];
 
   // Measure actual header bottom to position menu correctly
   useEffect(() => {
@@ -228,8 +259,8 @@ export function DesktopMegaMenu({ isOpen, onClose, onOpenConsultation }) {
 
   // Reset on open
   useEffect(() => {
-    if (isOpen) setActiveId(SERVICES[0].id);
-  }, [isOpen]);
+    if (isOpen) setActiveId(servicesList[0]?.id || SERVICES[0].id);
+  }, [isOpen, servicesList]);
 
   if (!isOpen) return null;
 
@@ -252,7 +283,7 @@ export function DesktopMegaMenu({ isOpen, onClose, onOpenConsultation }) {
         <div className="ilmic-mega-left__divider" />
 
         <nav className="ilmic-mega-left__nav" aria-label="Services list">
-          {SERVICES.map((service) => {
+          {servicesList.map((service) => {
             const Icon = service.icon;
             const isActive = service.id === activeId;
             const isCurrent = router.asPath.startsWith(`/services/${service.slug}`);

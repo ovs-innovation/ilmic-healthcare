@@ -68,6 +68,8 @@ const updateService = async (req, res) => {
       service.name = { ...service.name, ...req.body.name };
       service.description = { ...service.description, ...req.body.description };
       service.icon = req.body.icon;
+      service.image = req.body.image;
+      service.tagline = req.body.tagline;
       service.status = req.body.status;
       service.group = req.body.group;
       service.slug = req.body.slug;

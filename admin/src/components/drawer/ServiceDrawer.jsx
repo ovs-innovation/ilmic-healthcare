@@ -23,6 +23,8 @@ const ServiceDrawer = ({ id }) => {
     errors,
     imageUrl,
     setImageUrl,
+    serviceImageUrl,
+    setServiceImageUrl,
     published,
     setPublished,
     isSubmitting,
@@ -36,7 +38,7 @@ const ServiceDrawer = ({ id }) => {
           register={register}
           handleSelectLanguage={handleSelectLanguage}
           title={id ? "Update Service" : "Add Service"}
-          description={id ? "Edit your service details" : "Add a new service to your store"}
+          description={id ? "Edit your service details and images" : "Add a new service to your store"}
         />
       </div>
 
@@ -59,6 +61,20 @@ const ServiceDrawer = ({ id }) => {
             </div>
 
             <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
+              <LabelArea label="Tagline" />
+              <div className="col-span-8 sm:col-span-4">
+                <InputArea
+                  register={register}
+                  label="Service tagline"
+                  name="tagline"
+                  type="text"
+                  placeholder="e.g. World-Class Treatment in India"
+                />
+                <Error errorName={errors.tagline} />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
               <LabelArea label="Description" />
               <div className="col-span-8 sm:col-span-4">
                 <TextAreaCom
@@ -73,21 +89,37 @@ const ServiceDrawer = ({ id }) => {
             </div>
 
             <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
-              <LabelArea label="Group (Electronics, etc)" />
+              <LabelArea label="Group" />
               <div className="col-span-8 sm:col-span-4">
                 <InputArea
                   register={register}
                   label="Group"
                   name="group"
                   type="text"
-                  placeholder="e.g. Electronics"
+                  placeholder="e.g. Medical Tourism, Export, etc."
                 />
                 <Error errorName={errors.group} />
               </div>
             </div>
 
             <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
-              <LabelArea label="Icon" />
+              <LabelArea label="Service Visual / Banner Image" />
+              <div className="col-span-8 sm:col-span-4">
+                <Uploader
+                  imageUrl={serviceImageUrl}
+                  setImageUrl={setServiceImageUrl}
+                  folder="service"
+                  targetWidth={800}
+                  targetHeight={500}
+                />
+                <p className="text-xs text-gray-500 mt-1">
+                  This image is displayed in the Services dropdown mega menu and service cards.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
+              <LabelArea label="Icon Thumbnail" />
               <div className="col-span-8 sm:col-span-4">
                 <Uploader
                   imageUrl={imageUrl}
