@@ -45,34 +45,68 @@ const Uploader = ({
   const resizeImageToFixedDimensions = useCallback(
     async (file, width, height) => {
       const objectUrl = URL.createObjectURL(file);
-      const img = new Image();
-
       try {
-        img.src = objectUrl;
-        await img.decode();
+        const img = new Image();
+        await new Promise((resolve, reject) => {
+          img.onload = () => resolve();
+          img.onerror = (e) => reject(e || new Error("Failed to load image element."));
+          img.src = objectUrl;
+        });
+
+        if ("decode" in img) {
+          try {
+            await img.decode();
+          } catch (_) {
+            // Ignore decode errors if onload already succeeded
+          }
+        }
 
         let ratio = Math.min(width / img.width, height / img.height);
         if (ratio > 1) ratio = 1;
 
-        const canvasWidth = Math.round(img.width * ratio);
-        const canvasHeight = Math.round(img.height * ratio);
+        const canvasWidth = Math.max(1, Math.round(img.width * ratio));
+        const canvasHeight = Math.max(1, Math.round(img.height * ratio));
+
         const canvas = document.createElement("canvas");
         canvas.width = canvasWidth;
         canvas.height = canvasHeight;
 
-        const result = await pica.resize(img, canvas, {
-          unsharpAmount: 80,
-          unsharpRadius: 0.6,
-          unsharpThreshold: 2,
-        });
-        const blob = await pica.toBlob(result, file.type || "image/jpeg", 0.9);
-        return new File([blob], file.name, {
-          type: file.type || "image/jpeg",
-        });
+        let blob = null;
+        try {
+          if (pica && typeof pica.resize === "function") {
+            const result = await pica.resize(img, canvas, {
+              unsharpAmount: 80,
+              unsharpRadius: 0.6,
+              unsharpThreshold: 2,
+            });
+            blob = await pica.toBlob(result, file.type || "image/jpeg", 0.9);
+          }
+        } catch (picaError) {
+          console.warn("Pica resize failed, falling back to native canvas:", picaError);
+        }
+
+        if (!blob) {
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, 0, 0, canvasWidth, canvasHeight);
+            blob = await new Promise((resolve) =>
+              canvas.toBlob(resolve, file.type || "image/jpeg", 0.9)
+            );
+          }
+        }
+
+        if (blob) {
+          return new File([blob], file.name, {
+            type: file.type || "image/jpeg",
+          });
+        }
+
+        return file;
       } catch (error) {
-        throw new Error(
-          `Could not process "${file.name}". Please try a different image.`
-        );
+        console.warn(`Resizing failed for ${file.name}, using original file:`, error);
+        return file;
       } finally {
         URL.revokeObjectURL(objectUrl);
       }
