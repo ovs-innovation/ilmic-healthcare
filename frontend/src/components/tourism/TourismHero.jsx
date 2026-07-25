@@ -418,7 +418,7 @@ const TourismHero = ({
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 items-center">
           <div className="max-w-[560px] w-full order-2 lg:order-1">
             <div className="ilmic-hero-carousel__copy" key={`copy-${current}`}>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ilmic-blue mb-3">
+              <p className="text-[14px] sm:text-[16px] font-black uppercase tracking-[0.22em] text-ilmic-blue mb-3">
                 {activeSlide.tagline || "ILMIC HEALTH CARE PVT. LTD."}
               </p>
 
