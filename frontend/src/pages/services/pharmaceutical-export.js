@@ -5,11 +5,11 @@ import Layout from "@layout/Layout";
 import { motion, AnimatePresence, animate } from "framer-motion";
 import LeadServices from "@services/LeadServices";
 import { notifySuccess, notifyError } from "@utils/toast";
-import { 
-  FiCheck, FiArrowRight, FiShield, FiFileText, FiSend, 
-  FiPlus, FiMinus, FiActivity, FiUsers, FiTrendingUp, 
-  FiSettings, FiBriefcase, FiDollarSign, FiClock, FiTarget, 
-  FiSmartphone, FiAward, FiLayers, FiAlertCircle, FiGlobe, 
+import {
+  FiCheck, FiArrowRight, FiShield, FiFileText, FiSend,
+  FiPlus, FiMinus, FiActivity, FiUsers, FiTrendingUp,
+  FiSettings, FiBriefcase, FiDollarSign, FiClock, FiTarget,
+  FiSmartphone, FiAward, FiLayers, FiAlertCircle, FiGlobe,
   FiTruck, FiNavigation, FiAnchor, FiSearch, FiSliders
 } from "react-icons/fi";
 
@@ -345,7 +345,7 @@ const PharmaceuticalExport = () => {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="flex flex-wrap gap-4 pt-2"
               >
-                <button 
+                <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
                   className="px-6 py-4 bg-ilmic-blue hover:bg-ilmic-blue-dark text-white font-bold rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2 hover:-translate-y-0.5 transform cursor-pointer"
@@ -376,8 +376,8 @@ const PharmaceuticalExport = () => {
                 className="relative mx-auto max-w-[450px] aspect-[4/5] rounded-[32px] overflow-hidden shadow-2xl border-4 border-white bg-slate-200"
               >
                 <Image
-                  src="/visuals/service_pharma_export.png"
-                  alt="Modern pharmaceutical logistics warehouse"
+                  src="/visuals/hero_pharma_export_map.jpg"
+                  alt="Global pharmaceutical shipping and export network map"
                   fill
                   className="object-cover"
                   priority
@@ -427,8 +427,8 @@ const PharmaceuticalExport = () => {
               <div className="absolute -inset-4 bg-ilmic-blue-light/30 rounded-[40px] -z-10" />
               <div className="relative aspect-[3/4] rounded-[30px] overflow-hidden shadow-xl border border-slate-100 bg-slate-200">
                 <Image
-                  src="/visuals/pharmaceutical_export.png"
-                  alt="Pharmaceutical export cargo containers"
+                  src="/visuals/user_vertical_shipping_map.jpg"
+                  alt="ILMIC Healthcare Global Export & Import Map"
                   fill
                   className="object-cover"
                 />
@@ -443,7 +443,7 @@ const PharmaceuticalExport = () => {
               <h2 className="text-3xl sm:text-4xl font-extrabold text-ilmic-text">
                 Your Trusted Bridge to Certified Indian Pharmaceutical Sourcing
               </h2>
-              
+
               <div className="space-y-4 text-ilmic-muted text-sm sm:text-base leading-relaxed font-medium">
                 <p>
                   As a premium global pharmaceutical supplier, ILMIC Health Care specializes in exporting WHO-GMP certified medicines, prescription generics, and critical medical consumables to international distributors, government bodies, and hospital groups. India is known as the pharmacy of the world, and our trade desk coordinates directly with approved formulation plants to ensure the highest chemical purity and compliance.
@@ -491,8 +491,8 @@ const PharmaceuticalExport = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {categories.map((cat, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className="bg-white rounded-3xl overflow-hidden border border-ilmic-border/30 shadow-sm hover:shadow-lg transition-all group flex flex-col justify-between"
               >
                 <div>
@@ -578,11 +578,10 @@ const PharmaceuticalExport = () => {
                   style={{ left: `${step.x}px`, top: `${step.y}px` }}
                   className={`absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center group z-10`}
                 >
-                  <div className={`w-8 h-8 rounded-full border flex items-center justify-center font-bold text-xs shadow-md transition-all duration-300 ${
-                    isActive 
-                      ? "bg-ilmic-blue text-white ring-4 ring-ilmic-blue-light scale-110" 
-                      : "bg-white text-ilmic-text border-ilmic-border hover:bg-ilmic-blue-soft"
-                  }`}>
+                  <div className={`w-8 h-8 rounded-full border flex items-center justify-center font-bold text-xs shadow-md transition-all duration-300 ${isActive
+                    ? "bg-ilmic-blue text-white ring-4 ring-ilmic-blue-light scale-110"
+                    : "bg-white text-ilmic-text border-ilmic-border hover:bg-ilmic-blue-soft"
+                    }`}>
                     {idx + 1}
                   </div>
                   {/* Tooltip badge */}
@@ -627,16 +626,14 @@ const PharmaceuticalExport = () => {
                 <div
                   key={idx}
                   onClick={() => setSelectedProcessStep(idx)}
-                  className={`p-4 rounded-xl border transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-ilmic-blue-soft border-ilmic-blue shadow-sm"
-                      : "bg-white border-slate-100"
-                  }`}
+                  className={`p-4 rounded-xl border transition-all cursor-pointer ${isActive
+                    ? "bg-ilmic-blue-soft border-ilmic-blue shadow-sm"
+                    : "bg-white border-slate-100"
+                    }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${
-                      isActive ? "bg-ilmic-blue text-white" : "bg-slate-100 text-slate-500"
-                    }`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${isActive ? "bg-ilmic-blue text-white" : "bg-slate-100 text-slate-500"
+                      }`}>
                       {idx + 1}
                     </div>
                     <div>
@@ -694,7 +691,7 @@ const PharmaceuticalExport = () => {
       <section className="py-24 bg-white border-y border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            
+
             {/* Left side network details */}
             <div className="lg:col-span-7 space-y-6">
               <span className="text-xs font-black uppercase tracking-widest text-ilmic-blue">LOGISTICAL NODES</span>
@@ -709,11 +706,10 @@ const PharmaceuticalExport = () => {
                   <button
                     key={region}
                     onClick={() => setActiveRegion(region)}
-                    className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all border ${
-                      activeRegion === region
-                        ? "bg-ilmic-blue border-ilmic-blue text-white shadow-sm"
-                        : "bg-slate-50 border-slate-200 text-ilmic-text hover:bg-slate-100"
-                    }`}
+                    className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all border ${activeRegion === region
+                      ? "bg-ilmic-blue border-ilmic-blue text-white shadow-sm"
+                      : "bg-slate-50 border-slate-200 text-ilmic-text hover:bg-slate-100"
+                      }`}
                   >
                     {region}
                   </button>
@@ -809,7 +805,7 @@ const PharmaceuticalExport = () => {
       {/* SECTION 9: WAREHOUSE & PACKAGING */}
       <section className="py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-          
+
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <span className="text-xs font-black uppercase tracking-widest text-ilmic-blue">LOGISTICS DEPOT</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-ilmic-text">Fully Managed Warehouse & Packaging</h2>
@@ -969,37 +965,37 @@ const PharmaceuticalExport = () => {
 
           <div className="space-y-4">
             {[
-              { 
-                q: "Which countries do you export to?", 
-                a: "We export to major medical hubs across Africa (including Nigeria, Angola, and Kenya), the Middle East (UAE, Oman, Qatar), Southeast Asia, the CIS countries (Uzbekistan, Kazakhstan), and Latin America. We hold valid trade licenses for all active port clearances." 
+              {
+                q: "Which countries do you export to?",
+                a: "We export to major medical hubs across Africa (including Nigeria, Angola, and Kenya), the Middle East (UAE, Oman, Qatar), Southeast Asia, the CIS countries (Uzbekistan, Kazakhstan), and Latin America. We hold valid trade licenses for all active port clearances."
               },
-              { 
-                q: "Can you provide export documentation and dossiers?", 
-                a: "Yes. Our regulatory desk prepares all required dossiers in CTD/ACTD format, Certificate of Pharmaceutical Product (COPP), Certificates of Analysis (COA), Certificates of Origin (COO), and commercial invoicing papers to ensure smooth port releases." 
+              {
+                q: "Can you provide export documentation and dossiers?",
+                a: "Yes. Our regulatory desk prepares all required dossiers in CTD/ACTD format, Certificate of Pharmaceutical Product (COPP), Certificates of Analysis (COA), Certificates of Origin (COO), and commercial invoicing papers to ensure smooth port releases."
               },
-              { 
-                q: "What is your minimum order value for export consignments?", 
-                a: "To ensure freight efficiency and cover port customs processing fees, our minimum order value is USD 5,000 per consignment. This allows us to pack and schedule shipping under competitive wholesale rates." 
+              {
+                q: "What is your minimum order value for export consignments?",
+                a: "To ensure freight efficiency and cover port customs processing fees, our minimum order value is USD 5,000 per consignment. This allows us to pack and schedule shipping under competitive wholesale rates."
               },
-              { 
-                q: "Do you support private labeling and custom contract manufacturing?", 
-                a: "Yes, we coordinate private label formulations for major distributor brands, provided that the requested compositions have valid medical clearances. Minimum production volumes vary by therapeutic category." 
+              {
+                q: "Do you support private labeling and custom contract manufacturing?",
+                a: "Yes, we coordinate private label formulations for major distributor brands, provided that the requested compositions have valid medical clearances. Minimum production volumes vary by therapeutic category."
               },
-              { 
-                q: "Do you provide validated cold chain logistics for injectables?", 
-                a: "Yes, all temperature-sensitive biologicals and oncology injectables are packed using double-insulated EPS boxes, calibrated gel packs, and USB data loggers to monitor parameters (2°C to 8°C) during air or sea transit." 
+              {
+                q: "Do you provide validated cold chain logistics for injectables?",
+                a: "Yes, all temperature-sensitive biologicals and oncology injectables are packed using double-insulated EPS boxes, calibrated gel packs, and USB data loggers to monitor parameters (2°C to 8°C) during air or sea transit."
               },
-              { 
-                q: "What certifications do your sourcing facilities hold?", 
-                a: "All medicines are sourced from production lines carrying active WHO-GMP, ISO 9001:2015, and state drug authority clearances, ensuring chemical potency and standard manufacturing safety." 
+              {
+                q: "What certifications do your sourcing facilities hold?",
+                a: "All medicines are sourced from production lines carrying active WHO-GMP, ISO 9001:2015, and state drug authority clearances, ensuring chemical potency and standard manufacturing safety."
               },
-              { 
-                q: "What payment methods do you accept for B2B export contracts?", 
-                a: "We support standard international trade payment milestones, including Irrevocable Letter of Credit (L/C) at sight and Telegraphic Transfer (T/T) bank settlements." 
+              {
+                q: "What payment methods do you accept for B2B export contracts?",
+                a: "We support standard international trade payment milestones, including Irrevocable Letter of Credit (L/C) at sight and Telegraphic Transfer (T/T) bank settlements."
               },
-              { 
-                q: "How long does shipping take to reach our target port?", 
-                a: "Priority air cargo transits take 3 to 7 days, whereas ocean container shipping (FCL/LCL) ranges from 15 to 30 days depending on the final harbor destination and local custom check speeds." 
+              {
+                q: "How long does shipping take to reach our target port?",
+                a: "Priority air cargo transits take 3 to 7 days, whereas ocean container shipping (FCL/LCL) ranges from 15 to 30 days depending on the final harbor destination and local custom check speeds."
               }
             ].map((faq, idx) => (
               <div key={idx} className="border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
@@ -1046,7 +1042,7 @@ const PharmaceuticalExport = () => {
           {/* B2B Export Quote Form */}
           <div className="bg-white p-8 sm:p-10 rounded-[32px] border border-ilmic-border/50 shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 inset-x-0 h-1.5 bg-ilmic-blue" />
-            
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
@@ -1181,10 +1177,10 @@ const PharmaceuticalExport = () => {
         </div>
       </section>
       {/* Consultation Modal */}
-      <ConsultationModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        pageType="pharmaceutical-export" 
+      <ConsultationModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        pageType="pharmaceutical-export"
       />
     </Layout>
   );

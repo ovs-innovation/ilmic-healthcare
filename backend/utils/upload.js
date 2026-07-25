@@ -45,17 +45,30 @@ const uploadImage = async (base64Data, folder = "product", req) => {
 
   // Fallback: Save to local directory
   try {
-    const match = base64Data.match(/^data:([^;]+);base64,(.+)$/);
-    if (!match) {
-      throw new Error("Invalid base64 image data format");
+    let mimeType = "image/jpeg";
+    let base64Content = base64Data;
+
+    const match = base64Data.match(/^data:([^;]+);base64,(.+)$/s);
+    if (match) {
+      mimeType = match[1];
+      base64Content = match[2];
+    } else if (base64Data.includes(",")) {
+      base64Content = base64Data.split(",")[1];
     }
 
-    const mimeType = match[1];
-    const base64Content = match[2];
+    base64Content = base64Content.replace(/\s/g, "");
     const buffer = Buffer.from(base64Content, "base64");
 
-    // Generate unique name
-    const ext = mimeType.split("/")[1] || "png";
+    if (buffer.length === 0) {
+      throw new Error("Empty image data received");
+    }
+
+    let ext = "jpeg";
+    if (mimeType.includes("png")) ext = "png";
+    else if (mimeType.includes("webp")) ext = "webp";
+    else if (mimeType.includes("gif")) ext = "gif";
+    else if (mimeType.includes("svg")) ext = "svg";
+
     const filename = `img_${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${ext}`;
 
     const uploadDir = path.join(__dirname, "../public/uploads");
@@ -66,7 +79,6 @@ const uploadImage = async (base64Data, folder = "product", req) => {
     const filepath = path.join(uploadDir, filename);
     fs.writeFileSync(filepath, buffer);
 
-    // Construct local URL
     const host = req.get("host") || "localhost:5058";
     const protocol = req.protocol || "http";
     return `${protocol}://${host}/static/uploads/${filename}`;

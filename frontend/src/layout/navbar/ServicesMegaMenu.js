@@ -124,12 +124,18 @@ const SERVICES = [
 function MegaMenuRightPanel({ service, onClose, onOpenConsultation }) {
   const [visible, setVisible] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
+  const [imgError, setImgError] = useState(false);
+
   useEffect(() => {
     setVisible(false);
     setImgLoaded(false);
+    setImgError(false);
     const t = setTimeout(() => setVisible(true), 40);
     return () => clearTimeout(t);
   }, [service.id]);
+
+  const defaultStaticImage = SERVICES.find((s) => s.id === service.id)?.image || "/visuals/service_hospital_management.png";
+  const displayImage = (!imgError && service.image && typeof service.image === "string" && service.image.trim()) ? service.image.trim() : defaultStaticImage;
 
   return (
     <div
@@ -181,11 +187,17 @@ function MegaMenuRightPanel({ service, onClose, onOpenConsultation }) {
       <div className="ilmic-mega-right__img-wrap">
         {!imgLoaded && <div className="ilmic-mega-right__img-skeleton" />}
         <img
-          src={service.image}
-          alt={service.imageAlt}
+          src={displayImage}
+          alt={service.imageAlt || service.name}
           className="ilmic-mega-right__img"
           style={{ opacity: imgLoaded ? 1 : 0, transition: "opacity 0.3s ease" }}
           onLoad={() => setImgLoaded(true)}
+          onError={() => {
+            if (!imgError && displayImage !== defaultStaticImage) {
+              setImgError(true);
+            }
+            setImgLoaded(true);
+          }}
           loading="lazy"
         />
         <div className="ilmic-mega-right__img-badge">
@@ -215,11 +227,11 @@ export function DesktopMegaMenu({ isOpen, onClose, onOpenConsultation }) {
                 item.slug === s.slug ||
                 (typeof item.name === "object" ? item.name?.en : item.name) === s.name
             );
-            if (found && (found.image || found.tagline)) {
+            if (found) {
               return {
                 ...s,
-                image: found.image || s.image,
-                tagline: found.tagline || s.tagline,
+                image: (found.image && typeof found.image === "string" && found.image.trim()) ? found.image.trim() : s.image,
+                tagline: (found.tagline && typeof found.tagline === "string" && found.tagline.trim()) ? found.tagline.trim() : s.tagline,
                 description: (typeof found.description === "object" ? found.description?.en : found.description) || s.description,
               };
             }

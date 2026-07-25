@@ -654,49 +654,6 @@ const AboutUs = () => {
         </div>
       </section>
 
-      {/* ── SECTION 9: CERTIFICATIONS & RECOGNITIONS ── */}
-      <section className="llmic-section bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-black text-[#ED1C24] uppercase tracking-widest">Accreditations</span>
-            <h2 className="llmic-heading">Certifications & Recognitions</h2>
-            <p className="text-slate-500 text-sm">Officially recognized and registered under major Indian government authorities.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
-            {certifications.map((cert, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col h-full"
-              >
-                <div
-                  onClick={() => handleOpenCert(cert)}
-                  className="relative aspect-[4/3] bg-slate-50 rounded-xl overflow-hidden border border-slate-200 cursor-pointer mb-5 group-hover:border-ilmic-blue/40 transition-colors flex-shrink-0"
-                >
-                  <Image
-                    src={cert.image}
-                    alt={cert.title}
-                    fill
-                    className="object-contain p-4 group-hover:scale-[1.02] transition-transform duration-500"
-                    unoptimized={cert.image?.startsWith("http") || cert.image?.startsWith("data:")}
-                  />
-                  <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/5 transition-colors flex items-center justify-center">
-                    <div className="w-10 h-10 rounded-full bg-white shadow-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity transform scale-90 group-hover:scale-100 duration-300">
-                      <FiMaximize2 className="w-5 h-5 text-ilmic-blue" />
-                    </div>
-                  </div>
-                </div>
-                <h3 className="font-extrabold text-slate-800 text-base mb-2">{cert.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-500 leading-relaxed flex-grow">{cert.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── SECTION 10: GLOBAL PRESENCE ── */}
       <section className="llmic-section !bg-slate-900 text-white relative overflow-hidden">

@@ -44,21 +44,40 @@ const Uploader = ({
 
   const resizeImageToFixedDimensions = useCallback(
     async (file, width, height) => {
-      const objectUrl = URL.createObjectURL(file);
+      let objectUrl = null;
       try {
+        objectUrl = URL.createObjectURL(file);
         const img = new Image();
-        await new Promise((resolve, reject) => {
-          img.onload = () => resolve();
-          img.onerror = (e) => reject(e || new Error("Failed to load image element."));
+
+        const loaded = await new Promise((resolve) => {
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
           img.src = objectUrl;
         });
+
+        if (!loaded) {
+          const dataUrl = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(file);
+          });
+          if (dataUrl) {
+            const dataUrlLoaded = await new Promise((resolve) => {
+              img.onload = () => resolve(true);
+              img.onerror = () => resolve(false);
+              img.src = dataUrl;
+            });
+            if (!dataUrlLoaded) return file;
+          } else {
+            return file;
+          }
+        }
 
         if ("decode" in img) {
           try {
             await img.decode();
-          } catch (_) {
-            // Ignore decode errors if onload already succeeded
-          }
+          } catch (_) {}
         }
 
         let ratio = Math.min(width / img.width, height / img.height);
@@ -71,36 +90,20 @@ const Uploader = ({
         canvas.width = canvasWidth;
         canvas.height = canvasHeight;
 
-        let blob = null;
-        try {
-          if (pica && typeof pica.resize === "function") {
-            const result = await pica.resize(img, canvas, {
-              unsharpAmount: 80,
-              unsharpRadius: 0.6,
-              unsharpThreshold: 2,
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(img, 0, 0, canvasWidth, canvasHeight);
+
+          const blob = await new Promise((resolve) =>
+            canvas.toBlob(resolve, file.type || "image/jpeg", 0.88)
+          );
+          if (blob) {
+            return new File([blob], file.name, {
+              type: file.type || "image/jpeg",
             });
-            blob = await pica.toBlob(result, file.type || "image/jpeg", 0.9);
           }
-        } catch (picaError) {
-          console.warn("Pica resize failed, falling back to native canvas:", picaError);
-        }
-
-        if (!blob) {
-          const ctx = canvas.getContext("2d");
-          if (ctx) {
-            ctx.imageSmoothingEnabled = true;
-            ctx.imageSmoothingQuality = "high";
-            ctx.drawImage(img, 0, 0, canvasWidth, canvasHeight);
-            blob = await new Promise((resolve) =>
-              canvas.toBlob(resolve, file.type || "image/jpeg", 0.9)
-            );
-          }
-        }
-
-        if (blob) {
-          return new File([blob], file.name, {
-            type: file.type || "image/jpeg",
-          });
         }
 
         return file;
@@ -108,10 +111,12 @@ const Uploader = ({
         console.warn(`Resizing failed for ${file.name}, using original file:`, error);
         return file;
       } finally {
-        URL.revokeObjectURL(objectUrl);
+        if (objectUrl) {
+          URL.revokeObjectURL(objectUrl);
+        }
       }
     },
-    [pica]
+    []
   );
 
   const uploadFiles = useCallback(
