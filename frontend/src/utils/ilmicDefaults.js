@@ -27,7 +27,7 @@ const ilmicDefaults = {
         badge: {
           icon: "shield",
           title: "Quality You Can Trust",
-          desc: "GMP-certified products with global quality standards.",
+          desc: "WHO-GMP certified products with global quality standards.",
         },
       },
       {
@@ -64,7 +64,7 @@ const ilmicDefaults = {
     features: [
       { title: "Wide Range of Products", desc: "Oncology, General Pharma & Surgical solutions." },
       { title: "Global Reach", desc: "Exporting to 20+ countries across 4 continents." },
-      { title: "Quality Assurance", desc: "GMP-compliant products with strict quality control." },
+      { title: "Quality Assurance", desc: "WHO-GMP certified products with strict quality control." },
       { title: "Dedicated Support", desc: "End-to-end export & documentation support." },
     ],
   },
@@ -96,7 +96,9 @@ const ilmicDefaults = {
     phone2: "+91 92171 74829",
     phoneHref: "tel:+918810272080",
     email: "info.ilmichealthcare@gmail.com",
+    email2: "ilmic.healthcare@gmail.com",
     address: "New Delhi, India & Luanda, Republic of Angola",
+    address2: "Unit no 201, 2nd Floor, 21st Century Plaza, Rohini Sector-8, Delhi - 110085",
     hours: "Mon – Sat: 9am – 7pm IST",
     whatsappUrl: "https://wa.me/918810272080",
     copyright: "ILMIC Health Care Pvt. Ltd. All rights reserved.",

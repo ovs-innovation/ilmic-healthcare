@@ -10,7 +10,7 @@ const ICON_BY_TITLE = {
 const DEFAULT_FEATURES = [
   { title: "Wide Range of Products", desc: "Oncology, General Pharma & Surgical solutions." },
   { title: "Global Reach", desc: "Exporting to 20+ countries across 4 continents." },
-  { title: "Quality Assurance", desc: "GMP-compliant products with strict quality control." },
+  { title: "Quality Assurance", desc: "WHO-GMP certified products with strict quality control." },
   { title: "Dedicated Support", desc: "End-to-end export & documentation support." },
 ];
 

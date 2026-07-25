@@ -86,14 +86,30 @@ const Footer = () => {
                   <span>{footer.phone2}</span>
                 </a>
               )}
-              <a href={`mailto:${footer.email}`} className="flex items-center gap-3 text-ilmic-text hover:text-ilmic-blue transition-colors">
-                <span className="w-8 h-8 rounded-lg bg-white border border-ilmic-border text-ilmic-blue flex items-center justify-center flex-shrink-0 shadow-sm"><FiMail className="w-4 h-4" /></span>
-                <span>{footer.email}</span>
-              </a>
-              <div className="flex items-start gap-3 text-ilmic-text">
-                <span className="w-8 h-8 rounded-lg bg-white border border-ilmic-border text-ilmic-blue flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm"><FiMapPin className="w-4 h-4" /></span>
-                <span className="leading-relaxed text-ilmic-muted">{footer.address}</span>
-              </div>
+              {footer.email && (
+                <a href={`mailto:${footer.email}`} className="flex items-center gap-3 text-ilmic-text hover:text-ilmic-blue transition-colors">
+                  <span className="w-8 h-8 rounded-lg bg-white border border-ilmic-border text-ilmic-blue flex items-center justify-center flex-shrink-0 shadow-sm"><FiMail className="w-4 h-4" /></span>
+                  <span>{footer.email}</span>
+                </a>
+              )}
+              {footer.email2 && (
+                <a href={`mailto:${footer.email2}`} className="flex items-center gap-3 text-ilmic-text hover:text-ilmic-blue transition-colors">
+                  <span className="w-8 h-8 rounded-lg bg-white border border-ilmic-border text-ilmic-blue flex items-center justify-center flex-shrink-0 shadow-sm"><FiMail className="w-4 h-4" /></span>
+                  <span>{footer.email2}</span>
+                </a>
+              )}
+              {footer.address && (
+                <div className="flex items-start gap-3 text-ilmic-text">
+                  <span className="w-8 h-8 rounded-lg bg-white border border-ilmic-border text-ilmic-blue flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm"><FiMapPin className="w-4 h-4" /></span>
+                  <span className="leading-relaxed text-ilmic-muted">{footer.address}</span>
+                </div>
+              )}
+              {footer.address2 && (
+                <div className="flex items-start gap-3 text-ilmic-text">
+                  <span className="w-8 h-8 rounded-lg bg-white border border-ilmic-border text-ilmic-blue flex items-center justify-center flex-shrink-0 mt-0.5 shadow-sm"><FiMapPin className="w-4 h-4" /></span>
+                  <span className="leading-relaxed text-ilmic-muted">{footer.address2}</span>
+                </div>
+              )}
               <div className="flex items-center gap-3 text-ilmic-text">
                 <span className="w-8 h-8 rounded-lg bg-white border border-ilmic-border text-ilmic-blue flex items-center justify-center flex-shrink-0 shadow-sm"><FiClock className="w-4 h-4" /></span>
                 <span className="text-ilmic-muted">{footer.hours}</span>

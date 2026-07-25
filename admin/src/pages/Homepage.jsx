@@ -232,13 +232,21 @@ const Homepage = () => {
                 />
               </Field>
 
-              <Field label="Email">
+              <Field label="Primary Email">
                 <TextInput
                   value={settings.footer?.email}
                   onChange={(e) => updateNested("footer", "email", e.target.value)}
                   placeholder="info.ilmichealthcare@gmail.com"
                 />
               </Field>
+              <Field label="Secondary Email (optional)">
+                <TextInput
+                  value={settings.footer?.email2}
+                  onChange={(e) => updateNested("footer", "email2", e.target.value)}
+                  placeholder="export.ilmichealthcare@gmail.com"
+                />
+              </Field>
+
               <Field label="Working Hours">
                 <TextInput
                   value={settings.footer?.hours}
@@ -248,13 +256,25 @@ const Homepage = () => {
               </Field>
 
               <div className="md:col-span-2">
-                <Field label="Address">
+                <Field label="Primary Address (e.g. India HQ)">
                   <Textarea
                     className="border text-sm block w-full"
-                    rows="3"
+                    rows="2"
                     value={settings.footer?.address || ""}
                     onChange={(e) => updateNested("footer", "address", e.target.value)}
-                    placeholder="Full office address"
+                    placeholder="New Delhi, India"
+                  />
+                </Field>
+              </div>
+
+              <div className="md:col-span-2">
+                <Field label="Secondary Address (e.g. Angola Branch / Overseas Office)">
+                  <Textarea
+                    className="border text-sm block w-full"
+                    rows="2"
+                    value={settings.footer?.address2 || ""}
+                    onChange={(e) => updateNested("footer", "address2", e.target.value)}
+                    placeholder="Luanda, Republic of Angola"
                   />
                 </Field>
               </div>

@@ -7,7 +7,8 @@ import EnquiryServices from "@services/EnquiryServices";
 import { motion } from "framer-motion";
 import { FiClock, FiMapPin, FiPhoneCall, FiMail, FiSend, FiShield, FiChevronRight, FiArrowRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { ilmicCategories } from "@utils/ilmicDefaults";
+import { useIlmicSettings } from "@context/IlmicSettingsContext";
+import ilmicDefaults, { ilmicCategories } from "@utils/ilmicDefaults";
 
 const enquiryTypes = [
   ...ilmicCategories.map((item) => item.name),
@@ -17,15 +18,54 @@ const enquiryTypes = [
   "General Enquiry",
 ];
 
-const contactCards = [
-  { icon: FiClock, title: "Business Hours", lines: ["Mon – Sat: 9am – 7pm IST", "Sunday: Closed"], bg: "bg-ilmic-blue-light", color: "text-ilmic-blue" },
-  { icon: FiMapPin, title: "Our Offices", lines: ["New Delhi, India", "Luanda, Republic of Angola"], bg: "bg-ilmic-blue-light", color: "text-ilmic-blue" },
-  { icon: FiPhoneCall, title: "Call Us", lines: ["+91 88102 72080", "+91 92171 74829"], href: "tel:+918810272080", bg: "bg-blue-50", color: "text-blue-600" },
-  { icon: FiMail, title: "Email Us", lines: ["info.ilmichealthcare@gmail.com"], href: "mailto:info.ilmichealthcare@gmail.com", bg: "bg-purple-50", color: "text-purple-600" },
-];
-
 const ContactUs = () => {
+  const { settings } = useIlmicSettings();
+  const footer = settings?.footer || ilmicDefaults.footer;
+
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
+
+  const contactCards = [
+    { 
+      icon: FiClock, 
+      title: "Business Hours", 
+      lines: [
+        { text: footer.hours || "Mon – Sat: 9am – 7pm IST" },
+        { text: "Sunday: Closed" }
+      ], 
+      bg: "bg-ilmic-blue-light", 
+      color: "text-ilmic-blue" 
+    },
+    { 
+      icon: FiMapPin, 
+      title: "Our Offices", 
+      lines: [
+        { text: footer.address || "New Delhi, India & Luanda, Republic of Angola" },
+        ...(footer.address2 ? [{ text: footer.address2 }] : [])
+      ], 
+      bg: "bg-ilmic-blue-light", 
+      color: "text-ilmic-blue" 
+    },
+    { 
+      icon: FiPhoneCall, 
+      title: "Call Us", 
+      lines: [
+        { text: footer.phone || "+91 88102 72080", href: `tel:${(footer.phone || "+91 88102 72080").replace(/\s/g, "")}` },
+        ...(footer.phone2 ? [{ text: footer.phone2, href: `tel:${footer.phone2.replace(/\s/g, "")}` }] : [])
+      ], 
+      bg: "bg-blue-50", 
+      color: "text-blue-600" 
+    },
+    { 
+      icon: FiMail, 
+      title: "Email Us", 
+      lines: [
+        { text: footer.email || "info.ilmichealthcare@gmail.com", href: `mailto:${footer.email || "info.ilmichealthcare@gmail.com"}` },
+        ...(footer.email2 ? [{ text: footer.email2, href: `mailto:${footer.email2}` }] : [])
+      ], 
+      bg: "bg-purple-50", 
+      color: "text-purple-600" 
+    },
+  ];
 
   const onSubmit = async (data) => {
     try {
@@ -66,11 +106,11 @@ const ContactUs = () => {
               </div>
               <h3 className="font-extrabold text-slate-900 text-base sm:text-lg mb-3 tracking-wide">{card.title}</h3>
               <div className="space-y-2 flex-grow">
-                {card.lines.map((line) =>
-                  card.href ? (
-                    <a key={line} href={card.href} className="block text-sm text-slate-600 hover:text-ilmic-blue font-semibold transition-colors break-all">{line}</a>
+                {card.lines.map((item, idx) =>
+                  item.href ? (
+                    <a key={idx} href={item.href} className="block text-sm text-slate-600 hover:text-ilmic-blue font-semibold transition-colors break-all">{item.text}</a>
                   ) : (
-                    <p key={line} className="text-sm text-slate-600 font-medium">{line}</p>
+                    <p key={idx} className="text-sm text-slate-600 font-medium">{item.text}</p>
                   )
                 )}
               </div>
