@@ -19,13 +19,6 @@ if (isCloudinaryConfigured()) {
   });
 }
 
-/**
- * Uploads a base64 encoded image to Cloudinary (signed) or falls back to local storage
- * @param {string} base64Data - Base64 encoded image string (data:image/...)
- * @param {string} folder - Destination folder on Cloudinary
- * @param {object} req - Express request object (to construct local host URL)
- * @returns {Promise<string>} Secure URL of the uploaded image
- */
 const uploadImage = async (base64Data, folder = "product", req) => {
   if (isCloudinaryConfigured()) {
     try {
@@ -36,10 +29,27 @@ const uploadImage = async (base64Data, folder = "product", req) => {
         fetch_format: "auto",
       });
       if (result.secure_url) {
-        return result.secure_url;
+        console.log(
+          `[Cloudinary Upload] Uploaded Cloudinary URL: ${result.secure_url} | Public ID: ${result.public_id}`
+        );
+        return {
+          secure_url: result.secure_url,
+          public_id: result.public_id,
+          secureUrl: result.secure_url,
+          publicId: result.public_id,
+          toString() {
+            return this.secure_url;
+          },
+        };
       }
     } catch (err) {
-      console.warn("Cloudinary upload failed, falling back to local storage:", err.message);
+      console.warn("Cloudinary upload failed, checking fallback:", err.message);
+    }
+  } else {
+    if (process.env.NODE_ENV === "production") {
+      console.error(
+        "[CRITICAL WARNING] Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) are NOT configured in production environment! Local image uploads will be wiped on Docker redeployment."
+      );
     }
   }
 
@@ -79,9 +89,11 @@ const uploadImage = async (base64Data, folder = "product", req) => {
     const filepath = path.join(uploadDir, filename);
     fs.writeFileSync(filepath, buffer);
 
-    const host = req.get("host") || "localhost:5058";
-    const protocol = req.protocol || "http";
-    return `${protocol}://${host}/static/uploads/${filename}`;
+    const host = (req && req.get && req.get("host")) || "localhost:5058";
+    const protocol = (req && req.protocol) || "http";
+    const localUrl = `${protocol}://${host}/static/uploads/${filename}`;
+    console.warn(`[Local Upload Fallback] Saved local file: ${localUrl}`);
+    return localUrl;
   } catch (err) {
     throw new Error(`Failed to upload or save image: ${err.message}`);
   }
@@ -90,3 +102,4 @@ const uploadImage = async (base64Data, folder = "product", req) => {
 module.exports = {
   uploadImage,
 };
+

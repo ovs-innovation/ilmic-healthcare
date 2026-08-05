@@ -131,7 +131,14 @@ const ProductScreen = ({ product, relatedProducts }) => {
   const activeCustomTab = infoTabs.find((tab) => tab.id === activeTab && tab.content !== undefined);
   const galleryImages = useMemo(() => {
     const imgs = Array.isArray(product?.image)
-      ? product.image.filter((i) => typeof i === "string" && i.trim().length > 0)
+      ? product.image
+          .map((i) => {
+            if (!i) return null;
+            if (typeof i === "string") return i.trim();
+            if (typeof i === "object") return (i.secure_url || i.url || i.src || "").trim();
+            return null;
+          })
+          .filter((src) => Boolean(src && src.length > 0))
       : [];
     const base = imgs.length > 0 ? imgs : imageUrl ? [imageUrl] : [];
     return Array.from(new Set(base));

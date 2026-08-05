@@ -25,6 +25,12 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=5058
+      - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
+      - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
+      - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
+      - CLOUDINARY_FOLDER=${CLOUDINARY_FOLDER:-ilmic-pharma}
+    volumes:
+      - ./backend/public/uploads:/app/public/uploads
 
   admin:
     build:

@@ -2,11 +2,18 @@ import React, { useState, useMemo, useEffect } from "react";
 import { FiChevronLeft, FiChevronRight, FiPackage } from "react-icons/fi";
 
 const ProductGallery = ({ images = [], title = "Medicine Product" }) => {
-  // Deduplicate images and filter out null/empty strings
+  // Deduplicate images and filter out null/empty strings/objects
   const cleanImages = useMemo(() => {
     if (!images) return [];
     const list = Array.isArray(images) ? images : [images];
-    const filtered = list.filter((img) => typeof img === "string" && img.trim().length > 0);
+    const filtered = list
+      .map((img) => {
+        if (!img) return null;
+        if (typeof img === "string") return img.trim();
+        if (typeof img === "object") return (img.secure_url || img.url || img.src || "").trim();
+        return null;
+      })
+      .filter((src) => Boolean(src && src.length > 0));
     return Array.from(new Set(filtered));
   }, [images]);
 

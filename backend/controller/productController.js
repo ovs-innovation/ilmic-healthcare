@@ -46,6 +46,7 @@ const addProduct = async (req, res) => {
     });
 
     await newProduct.save();
+    console.log(`[Product Save] Created new product ${newProduct._id}. Saved MongoDB image:`, JSON.stringify(newProduct.image));
     res.send(newProduct);
   } catch (err) {
     res.status(500).send({
@@ -58,6 +59,7 @@ const addAllProducts = async (req, res) => {
   try {
     await Product.deleteMany();
     await Product.insertMany(req.body);
+    console.log(`[Product Save] Replaced product collection with ${req.body.length} products.`);
     res.status(200).send({
       message: "Product Added successfully!",
     });
@@ -128,6 +130,7 @@ const resolveCategoryIds = async (categoryParam) => {
 const getShowingProducts = async (req, res) => {
   try {
     const products = await Product.find({ status: "show" }).sort({ _id: -1 });
+    console.log(`[Product Fetch] getShowingProducts count: ${products.length}`);
     res.send(products);
   } catch (err) {
     res.status(500).send({
@@ -195,6 +198,7 @@ const getAllProducts = async (req, res) => {
       .skip(skip)
       .limit(limits);
 
+    console.log(`[Product Fetch] getAllProducts count: ${products.length}, totalDoc: ${totalDoc}`);
     res.send({
       products,
       totalDoc,
@@ -223,6 +227,10 @@ const getProductBySlug = async (req, res) => {
         .populate({ path: "categories", select: "_id name slug" });
     }
 
+    if (product) {
+      console.log(`[Product Fetch] getProductBySlug (${rawSlug}) -> ID: ${product._id}, MongoDB Image:`, JSON.stringify(product.image));
+    }
+
     res.send(product || null);
   } catch (err) {
     res.status(500).send({
@@ -236,6 +244,10 @@ const getProductById = async (req, res) => {
     const product = await Product.findOne({ _id: req.params.id })
       .populate({ path: "category", select: "_id name slug" })
       .populate({ path: "categories", select: "_id name slug" });
+
+    if (product) {
+      console.log(`[Product Fetch] getProductById (${req.params.id}) -> MongoDB Image:`, JSON.stringify(product.image));
+    }
 
     res.send(product || null);
   } catch (err) {
@@ -274,7 +286,21 @@ const updateProduct = async (req, res) => {
       product.status = req.body.status || req.body.show;
       product.isCombination = req.body.isCombination;
       product.variants = req.body.variants;
-      product.image = req.body.image;
+
+      // Preserve previous image URLs if no new image is provided
+      const incomingImage = req.body.image;
+      const isIncomingEmpty =
+        incomingImage === undefined ||
+        incomingImage === null ||
+        incomingImage === "" ||
+        (Array.isArray(incomingImage) && incomingImage.length === 0);
+
+      if (!isIncomingEmpty) {
+        product.image = Array.isArray(incomingImage) ? incomingImage : [incomingImage];
+      } else {
+        console.log(`[Product Update] No new image provided for product ${product._id}. Preserving previous MongoDB image:`, JSON.stringify(product.image));
+      }
+
       product.tag = normalizeProductTags(req.body.tag);
       product.videoUrl = req.body.videoUrl;
       product.gstPercentage = Number(req.body.gstPercentage || 0);
@@ -352,6 +378,7 @@ const updateProduct = async (req, res) => {
       }
 
       await product.save();
+      console.log(`[Product Save] Saved updated MongoDB image for product ${product._id}:`, JSON.stringify(product.image));
       res.send({ data: product, message: "Product updated successfully!" });
     } else {
       res.status(404).send({
@@ -692,8 +719,26 @@ const uploadProductImage = async (req, res) => {
       return res.status(400).send({ message: "Image base64 data is required" });
     }
     const { uploadImage } = require("../utils/upload");
-    const secureUrl = await uploadImage(image, folder || "product", req);
-    res.send({ secureUrl });
+    const uploadResult = await uploadImage(image, folder || "product", req);
+
+    let secureUrl = "";
+    let publicId = null;
+
+    if (typeof uploadResult === "string") {
+      secureUrl = uploadResult;
+    } else if (typeof uploadResult === "object" && uploadResult !== null) {
+      secureUrl = uploadResult.secure_url || uploadResult.url || uploadResult.secureUrl || "";
+      publicId = uploadResult.public_id || uploadResult.publicId || null;
+    }
+
+    console.log(`[Cloudinary Upload Endpoint] Uploaded URL: ${secureUrl} | Public ID: ${publicId}`);
+
+    res.send({
+      secureUrl,
+      publicId,
+      secure_url: secureUrl,
+      public_id: publicId,
+    });
   } catch (err) {
     res.status(500).send({ message: err.message });
   }

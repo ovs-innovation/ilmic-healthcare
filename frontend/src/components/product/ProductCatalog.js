@@ -20,6 +20,7 @@ import {
 import BulkDiscountBadge from "@components/common/BulkDiscountBadge";
 import { UserContext } from "@context/UserContext";
 import { navigateToBuyNow } from "@utils/buyNowNavigation";
+import { getProductImageSrc } from "@utils/productImage";
 
 const ProductCatalog = () => {
   const router = useRouter();
@@ -135,7 +136,7 @@ const ProductCatalog = () => {
         id: product._id,
         name: getTitle(product.title),
         price: pricing.price,
-        image: product.image?.[0],
+        image: getProductImageSrc(product),
         category: showingTranslateValue(catName),
         minQty: pricing.minQty,
         maxQty: pricing.maxQty,
@@ -161,7 +162,7 @@ const ProductCatalog = () => {
         id: product._id,
         title: getTitle(product.title),
         price: pricing.price,
-        image: product.image?.[0],
+        image: getProductImageSrc(product),
         quantity: pricing.quantity,
         stock: pricing.stock,
         hsnCode: pricing.hsnCode,
@@ -186,7 +187,7 @@ const ProductCatalog = () => {
         id: product._id,
         name: getTitle(product.title),
         price: pricing.price,
-        image: product.image?.[0],
+        image: getProductImageSrc(product),
         minQty: pricing.minQty,
         maxQty: pricing.maxQty,
         quantityTiers: pricing.quantityTiers,
@@ -408,8 +409,8 @@ const ProductCatalog = () => {
                   return (
                     <div key={product._id} className="bg-white rounded-xl border border-gray-100 p-3 sm:p-5 flex flex-col sm:flex-row gap-3 sm:gap-6 hover:shadow-lg transition-all duration-300 relative group min-w-0">
                       <div className="w-full sm:w-36 md:w-40 h-56 sm:h-40 relative flex-shrink-0 bg-gray-50 rounded-lg overflow-hidden border border-gray-50 mx-auto sm:mx-0">
-                        {product.image?.[0] ? (
-                          <Image src={product.image[0]} alt={getTitle(product.title)} fill className="object-contain p-2 group-hover:scale-105 transition-transform" />
+                        {getProductImageSrc(product) ? (
+                          <img src={getProductImageSrc(product)} alt={getTitle(product.title)} className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-gray-300"><FiShoppingBag className="w-8 h-8" /></div>
                         )}
