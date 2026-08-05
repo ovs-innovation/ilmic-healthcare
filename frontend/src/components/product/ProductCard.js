@@ -263,15 +263,10 @@ const ProductCard = ({
         {/* Product Image */}
         <div
           onClick={navigateToProduct}
-          className="relative w-full flex-shrink-0 cursor-pointer bg-slate-50/50 border-b border-slate-100/40 overflow-hidden"
+          className="relative w-full flex-shrink-0 cursor-pointer bg-slate-50/90 border-b border-slate-100 overflow-hidden"
         >
-          <div
-            className={`relative w-full ${largeImage
-                ? "aspect-[16/10] sm:aspect-[2/1]"
-                : "aspect-[16/10]"
-              }`}
-          >
-            <div className="absolute top-2 left-2 right-2 z-10 flex flex-wrap gap-1 pointer-events-none max-w-full">
+          <div className="relative w-full aspect-[4/3] h-[300px] sm:h-[320px] flex items-center justify-center p-5 sm:p-6">
+            <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap gap-1 pointer-events-none max-w-full">
               {showOriginalPrice && (
                 <span className="bg-[#8B1A2E] text-white text-[8px] sm:text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider shrink-0">
                   Sale
@@ -309,25 +304,18 @@ const ProductCard = ({
               </div>
             )}
 
-            <div className="absolute inset-0">
+            <div className="w-full h-full flex items-center justify-center">
               {showProductImage ? (
-                <Image
+                <img
                   src={productImageSrc}
                   alt={showingTranslateValue(product.title)}
-                  fill
-                  sizes={
-                    largeImage
-                      ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-                      : "(max-width: 400px) 100vw, (max-width: 640px) 50vw, (max-width: 1024px) 33vw, 230px"
-                  }
-                  className={`object-contain group-hover:scale-[1.04] transition-transform duration-500 ${largeImage ? "p-1 sm:p-2" : "p-2 sm:p-3"
-                    }`}
-                  unoptimized={isCloudinaryUrl(productImageSrc)}
+                  className="w-full h-full object-contain object-center group-hover:scale-[1.03] transition-transform duration-500"
+                  loading="lazy"
                   onError={() => setImgError(true)}
                 />
               ) : (
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center">
-                  <FiShoppingBag className="w-10 h-10 text-gray-200" aria-hidden />
+                <div className="w-full h-full flex items-center justify-center text-slate-300">
+                  <FiShoppingBag className="w-10 h-10 stroke-[1.5]" aria-hidden />
                 </div>
               )}
             </div>

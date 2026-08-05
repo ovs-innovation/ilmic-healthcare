@@ -80,9 +80,14 @@ const Card = ({ id, image, index, moveCard, handleRemoveImage }) => {
           Main Photo
         </span>
       ) : (
-        <span className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-slate-900/60 text-white px-2 py-0.5 rounded backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity">
-          Drag to Reorder
-        </span>
+        <button
+          type="button"
+          onClick={() => moveCard(index, 0)}
+          className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wider bg-slate-900/70 hover:bg-blue-600 text-white px-2 py-0.5 rounded backdrop-blur-sm transition-all shadow"
+          title="Click to make primary image"
+        >
+          Set Primary
+        </button>
       )}
 
       {/* Delete button hover overlay */}

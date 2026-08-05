@@ -1,164 +1,259 @@
-import React, { useState, useRef, useEffect } from "react";
-import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Thumbs, FreeMode } from "swiper/modules";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import React, { useState, useMemo, useEffect } from "react";
+import { FiChevronLeft, FiChevronRight, FiPackage } from "react-icons/fi";
 
-// Import Swiper styles
-import "swiper/css";
-import "swiper/css/free-mode";
-import "swiper/css/navigation";
-import "swiper/css/thumbs";
-import "swiper/css/pagination";
+const ProductGallery = ({ images = [], title = "Medicine Product" }) => {
+  // Deduplicate images and filter out null/empty strings
+  const cleanImages = useMemo(() => {
+    if (!images) return [];
+    const list = Array.isArray(images) ? images : [images];
+    const filtered = list.filter((img) => typeof img === "string" && img.trim().length > 0);
+    return Array.from(new Set(filtered));
+  }, [images]);
 
-const ProductGallery = ({ images, title, description }) => {
-  const [thumbsSwiper, setThumbsSwiper] = useState(null);
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [mainImgError, setMainImgError] = useState(false);
+  const [mainLoaded, setMainLoaded] = useState(false);
+  const [thumbStartIdx, setThumbStartIdx] = useState(0);
 
-  if (!images || images.length === 0) {
-    return (
-      <div className="w-full aspect-square bg-gray-50 flex items-center justify-center rounded-xl border border-gray-100">
-        <span className="text-gray-400 text-sm">No Image Available</span>
-      </div>
-    );
-  }
+  // Reset active index if cleanImages changes or index out of range
+  useEffect(() => {
+    setActiveIdx(0);
+    setThumbStartIdx(0);
+    setMainImgError(false);
+    setMainLoaded(false);
+  }, [cleanImages]);
+
+  const currentImage = cleanImages[activeIdx] || cleanImages[0];
+  const totalCount = cleanImages.length;
+  const hasMultiple = totalCount > 1;
+
+  const handlePrev = () => {
+    if (!hasMultiple) return;
+    setActiveIdx((prev) => {
+      const nextIdx = prev === 0 ? totalCount - 1 : prev - 1;
+      adjustThumbScroll(nextIdx);
+      return nextIdx;
+    });
+  };
+
+  const handleNext = () => {
+    if (!hasMultiple) return;
+    setActiveIdx((prev) => {
+      const nextIdx = prev === totalCount - 1 ? 0 : prev + 1;
+      adjustThumbScroll(nextIdx);
+      return nextIdx;
+    });
+  };
+
+  const adjustThumbScroll = (idx) => {
+    if (idx < thumbStartIdx) {
+      setThumbStartIdx(idx);
+    } else if (idx >= thumbStartIdx + 4) {
+      setThumbStartIdx(idx - 3);
+    }
+  };
+
+  const selectThumbnail = (idx) => {
+    setActiveIdx(idx);
+    setMainLoaded(false);
+    setMainImgError(false);
+  };
+
+  const visibleThumbs = useMemo(() => {
+    if (!hasMultiple) return [];
+    return cleanImages.slice(thumbStartIdx, thumbStartIdx + 4).map((src, offset) => ({
+      src,
+      originalIndex: thumbStartIdx + offset,
+    }));
+  }, [cleanImages, thumbStartIdx, hasMultiple]);
+
+  const canScrollUp = thumbStartIdx > 0;
+  const canScrollDown = thumbStartIdx + 4 < totalCount;
 
   return (
-    <div className="flex flex-col gap-4">
-      {/* Main Large Image Swiper */}
-      <div className="relative group bg-white rounded-xl border border-gray-100 p-2 md:p-4 overflow-hidden">
-        <div className="relative w-full overflow-hidden" style={{ paddingTop: '100%' }}>
-            <div className="absolute inset-0">
-                <Swiper
-                style={{
-                    "--swiper-navigation-color": "#A821A8",
-                    "--swiper-pagination-color": "#A821A8",
-                    height: '100%',
-                    width: '100%'
-                }}
-                spaceBetween={10}
-                navigation={false}
-                pagination={{
-                    clickable: true,
-                }}
-                thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
-                modules={[FreeMode, Navigation, Thumbs, Pagination]}
-                className="w-full h-full product-main-swiper"
+    <div className="product-gallery-container flex flex-col xl:flex-row gap-3.5 items-center justify-center w-full min-w-0 mx-auto">
+      {/* Vertical Thumbnails (XL Large Screens) */}
+      {hasMultiple && (
+        <div className="hidden xl:flex flex-col items-center gap-2 shrink-0">
+          {totalCount > 4 && (
+            <button
+              type="button"
+              onClick={() => setThumbStartIdx((prev) => Math.max(0, prev - 1))}
+              disabled={!canScrollUp}
+              aria-label="Scroll thumbnails up"
+              className="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-ilmic-blue disabled:opacity-30 disabled:cursor-not-allowed shadow-sm transition-all"
+            >
+              <FiChevronLeft className="w-3.5 h-3.5 rotate-90" />
+            </button>
+          )}
+
+          <div className="flex flex-col gap-2">
+            {visibleThumbs.map(({ src, originalIndex }) => {
+              const isActive = originalIndex === activeIdx;
+              return (
+                <button
+                  key={`v-thumb-${originalIndex}-${src}`}
+                  type="button"
+                  onClick={() => selectThumbnail(originalIndex)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      selectThumbnail(originalIndex);
+                    }
+                  }}
+                  aria-label={`View ${title} image ${originalIndex + 1}`}
+                  aria-pressed={isActive}
+                  className={`relative w-[64px] h-[64px] rounded-xl overflow-hidden bg-white border-2 transition-all p-1 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-ilmic-blue/40 ${
+                    isActive
+                      ? "border-ilmic-blue shadow-md scale-[1.03]"
+                      : "border-slate-200/80 hover:border-slate-300 opacity-75 hover:opacity-100"
+                  }`}
                 >
-                {images.map((img, index) => (
-                    <SwiperSlide key={index} className="flex items-center justify-center bg-white h-full">
-                    {img && (
-                        <div className="relative w-full h-full">
-                        <Image
-                            src={img}
-                            alt={`${title} - image ${index + 1}`}
-                            fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-contain"
-                            priority={index === 0}
-                        />
-                        </div>
-                    )}
-                    </SwiperSlide>
-                ))}
-                </Swiper>
-            </div>
+                  <img
+                    src={src}
+                    alt={`${title} thumbnail ${originalIndex + 1}`}
+                    loading="lazy"
+                    className="w-full h-full object-contain object-center"
+                    onError={(e) => {
+                      e.target.style.display = "none";
+                    }}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {totalCount > 4 && (
+            <button
+              type="button"
+              onClick={() => setThumbStartIdx((prev) => Math.min(totalCount - 4, prev + 1))}
+              disabled={!canScrollDown}
+              aria-label="Scroll thumbnails down"
+              className="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-ilmic-blue disabled:opacity-30 disabled:cursor-not-allowed shadow-sm transition-all"
+            >
+              <FiChevronRight className="w-3.5 h-3.5 rotate-90" />
+            </button>
+          )}
         </div>
+      )}
+
+      {/* Main Image Stage - Dynamic Flex-1 Container */}
+      <div className="relative w-full flex-1 min-w-0 h-[340px] sm:h-[400px] lg:h-[460px] xl:h-[480px] max-w-[460px] bg-slate-50/70 border border-slate-200/80 rounded-[18px] p-4 sm:p-5 overflow-hidden flex items-center justify-center shadow-sm">
+        {/* Skeleton while main image is loading */}
+        {currentImage && !mainImgError && !mainLoaded && (
+          <div className="absolute inset-0 bg-slate-200/60 animate-pulse z-10" />
+        )}
+
+        {/* Counter Badge */}
+        {hasMultiple && (
+          <div className="absolute top-3 right-3 z-20 bg-slate-900/75 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm select-none">
+            {activeIdx + 1} / {totalCount}
+          </div>
+        )}
+
+        {/* Previous & Next Arrow Controls */}
+        {hasMultiple && (
+          <>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous image"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-slate-700 hover:text-ilmic-blue flex items-center justify-center shadow-md transition-all active:scale-95 cursor-pointer"
+            >
+              <FiChevronLeft className="w-4.5 h-4.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next image"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-slate-700 hover:text-ilmic-blue flex items-center justify-center shadow-md transition-all active:scale-95 cursor-pointer"
+            >
+              <FiChevronRight className="w-4.5 h-4.5" />
+            </button>
+          </>
+        )}
+
+        {currentImage && !mainImgError ? (
+          <img
+            src={currentImage}
+            alt={title}
+            loading={activeIdx === 0 ? "eager" : "lazy"}
+            decoding="async"
+            onLoad={() => setMainLoaded(true)}
+            onError={() => setMainImgError(true)}
+            className={`w-full h-full object-contain object-center transition-all duration-300 ${
+              mainLoaded ? "opacity-100 scale-100" : "opacity-0 scale-95"
+            }`}
+          />
+        ) : (
+          <div className="flex flex-col items-center justify-center text-slate-300 gap-2 select-none">
+            <FiPackage className="w-12 h-12 stroke-[1.5]" />
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              No Image Available
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* Pagination dots spacing (dots are actually inside the swiper but we want them to look like the screenshot) */}
-      {/* The screenshot shows dots below the main image, then thumbnails below that. */}
-      {/* Swiper pagination is typically inside. To make it outside, we can use a custom pagination container or just adjust CSS. */}
+      {/* Horizontal Thumbnails (Below Stage on < XL Screens) */}
+      {hasMultiple && (
+        <div className="flex xl:hidden items-center justify-center gap-2 w-full mt-1.5">
+          {totalCount > 4 && (
+            <button
+              type="button"
+              onClick={() => setThumbStartIdx((prev) => Math.max(0, prev - 1))}
+              disabled={!canScrollUp}
+              aria-label="Scroll thumbnails left"
+              className="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-ilmic-blue disabled:opacity-30 disabled:cursor-not-allowed shadow-sm shrink-0"
+            >
+              <FiChevronLeft className="w-3.5 h-3.5" />
+            </button>
+          )}
 
-      {/* Thumbnails Swiper */}
-      {images.length > 1 && (
-        <div className="relative px-8 mt-2">
-          <Swiper
-            onSwiper={setThumbsSwiper}
-            spaceBetween={10}
-            slidesPerView={4}
-            freeMode={true}
-            watchSlidesProgress={true}
-            modules={[FreeMode, Navigation, Thumbs]}
-            className="product-thumbs-swiper h-20 md:h-24"
-            navigation={{
-              prevEl: prevRef.current,
-              nextEl: nextRef.current,
-            }}
-            onBeforeInit={(swiper) => {
-              swiper.params.navigation.prevEl = prevRef.current;
-              swiper.params.navigation.nextEl = nextRef.current;
-            }}
-            breakpoints={{
-                320: { slidesPerView: 3, spaceBetween: 8 },
-                640: { slidesPerView: 4, spaceBetween: 10 },
-                1024: { slidesPerView: 5, spaceBetween: 10 }
-            }}
-          >
-            {images.map((img, index) => (
-              <SwiperSlide key={index} className="cursor-pointer h-full">
-                <div className="relative h-full w-full rounded-lg border-2 border-gray-100 overflow-hidden transition-all bg-white shadow-sm p-1 hover:border-[#A821A8]">
-                  <Image
-                    src={img}
-                    alt={`${title} thumb ${index + 1}`}
-                    fill
-                    sizes="100px"
-                    className="object-contain p-1"
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide py-1">
+            {visibleThumbs.map(({ src, originalIndex }) => {
+              const isActive = originalIndex === activeIdx;
+              return (
+                <button
+                  key={`h-thumb-${originalIndex}-${src}`}
+                  type="button"
+                  onClick={() => selectThumbnail(originalIndex)}
+                  aria-label={`View ${title} image ${originalIndex + 1}`}
+                  aria-pressed={isActive}
+                  className={`relative w-[64px] h-[64px] sm:w-[72px] sm:h-[72px] rounded-xl overflow-hidden bg-white border-2 transition-all p-1 flex items-center justify-center shrink-0 ${
+                    isActive
+                      ? "border-ilmic-blue shadow-md scale-[1.02]"
+                      : "border-slate-200/80 opacity-75 hover:opacity-100"
+                  }`}
+                >
+                  <img
+                    src={src}
+                    alt={`${title} thumbnail ${originalIndex + 1}`}
+                    loading="lazy"
+                    className="w-full h-full object-contain object-center"
+                    onError={(e) => {
+                      e.target.style.display = "none";
+                    }}
                   />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-          
-          {/* Custom Navigation Arrows */}
-          <button
-            ref={prevRef}
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-white rounded-full shadow-md border border-gray-100 text-gray-600 hover:text-[#A821A8] z-10 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-          >
-            <FiChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            ref={nextRef}
-            className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center bg-white rounded-full shadow-md border border-gray-100 text-gray-600 hover:text-[#A821A8] z-10 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-          >
-            <FiChevronRight className="w-5 h-5" />
-          </button>
+                </button>
+              );
+            })}
+          </div>
+
+          {totalCount > 4 && (
+            <button
+              type="button"
+              onClick={() => setThumbStartIdx((prev) => Math.min(totalCount - 4, prev + 1))}
+              disabled={!canScrollDown}
+              aria-label="Scroll thumbnails right"
+              className="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:text-ilmic-blue disabled:opacity-30 disabled:cursor-not-allowed shadow-sm shrink-0"
+            >
+              <FiChevronRight className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       )}
-
-      {/* Description text for Quick View as per screenshot */}
-      {description && (
-        <div className="mt-8 border-t border-gray-100 pt-6">
-          <h3 className="text-lg font-bold text-gray-800 mb-3">Description</h3>
-          <div 
-            className="text-gray-600 text-sm leading-relaxed prose prose-sm max-w-none"
-            dangerouslySetInnerHTML={{ __html: description }}
-          />
-        </div>
-      )}
-
-      <style jsx global>{`
-        .product-main-swiper .swiper-pagination {
-          position: absolute !important;
-          bottom: 10px !important;
-        }
-        .product-main-swiper .swiper-pagination-bullet {
-          background: #e5e7eb !important;
-          opacity: 1 !important;
-          width: 8px !important;
-          height: 8px !important;
-          transition: all 0.3s ease;
-        }
-        .product-main-swiper .swiper-pagination-bullet-active {
-          background: #A821A8 !important;
-          width: 24px !important;
-          border-radius: 4px !important;
-        }
-        .product-thumbs-swiper .swiper-slide-thumb-active > div {
-          border-color: #A821A8 !important;
-        }
-      `}</style>
     </div>
   );
 };

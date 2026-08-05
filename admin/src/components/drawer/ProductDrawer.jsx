@@ -448,7 +448,7 @@ const ProductDrawer = ({ id }) => {
 
             <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
               <LabelArea label={t("ProductImage")} />
-              <div className="col-span-8 sm:col-span-4">
+              <div className="col-span-8 sm:col-span-4 space-y-2">
                 <Uploader
                   product
                   folder="product"
@@ -456,7 +456,21 @@ const ProductDrawer = ({ id }) => {
                   setImageUrl={setImageUrl}
                   maxFilesOverride={4}
                 />
-                <p className="text-xs text-gray-400 mt-1">Up to 4 images. First image is the main photo.</p>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 pt-1">
+                  <p>
+                    Up to 4 images. First image is the main photo. <br />
+                    <span className="font-semibold text-gray-600">Recommended canvas:</span> 1200×1200px or 1000×1200px with medicine package centered.
+                  </p>
+                  {Array.isArray(imageUrl) && new Set(imageUrl).size < imageUrl.length && (
+                    <button
+                      type="button"
+                      onClick={() => setImageUrl(Array.from(new Set(imageUrl)))}
+                      className="bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded font-bold text-[11px] transition-colors"
+                    >
+                      Remove Duplicate Images
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 

@@ -23,6 +23,7 @@ import {
 } from "react-icons/fi";
 import { FaWhatsapp, FaGlobe } from "react-icons/fa";
 import { getProductImageSrc } from "@utils/productImage";
+import ProductGallery from "@components/product/ProductGallery";
 import CatalogProductImage from "@components/ui/CatalogProductImage";
 import CatalogReadMore from "@components/ui/CatalogReadMore";
 
@@ -129,10 +130,11 @@ const ProductScreen = ({ product, relatedProducts }) => {
   const imageUrl = getDetailProductImage(product);
   const activeCustomTab = infoTabs.find((tab) => tab.id === activeTab && tab.content !== undefined);
   const galleryImages = useMemo(() => {
-    const imgs = Array.isArray(product?.image) ? product.image.filter(Boolean) : [];
-    // Fallback to resolved imageUrl for older products with missing arrays
+    const imgs = Array.isArray(product?.image)
+      ? product.image.filter((i) => typeof i === "string" && i.trim().length > 0)
+      : [];
     const base = imgs.length > 0 ? imgs : imageUrl ? [imageUrl] : [];
-    return base.slice(0, 4);
+    return Array.from(new Set(base));
   }, [product?.image, imageUrl]);
 
   const focusEnquiryForm = () => {
@@ -198,7 +200,7 @@ const ProductScreen = ({ product, relatedProducts }) => {
       </Head>
 
       <div className="py-6 sm:py-12 bg-[#F8FBFF] min-h-screen ilmic-product-detail">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Breadcrumbs & Back */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6 sm:mb-8">
@@ -215,69 +217,20 @@ const ProductScreen = ({ product, relatedProducts }) => {
           </div>
 
           {/* Main Showcase Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start mb-12">
             
-            {/* Left/Middle Column (col-span-8) */}
-            <div className="lg:col-span-8 space-y-8">
+            {/* Left/Middle Column (~66-68%) */}
+            <div className="lg:col-span-8 space-y-8 min-w-0">
               
               {/* Section 1: Hero Section Card */}
-              <div className="bg-white rounded-2xl border border-slate-100 p-4 sm:p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8 items-start">
-                {/* Left: Product Image */}
-                <div className="md:col-span-6 flex flex-col items-stretch justify-center ilmic-product-gallery">
-                  <div className="ilmic-product-gallery__main relative w-full rounded-2xl border border-slate-100 overflow-hidden bg-white shadow-sm">
-                    <CatalogProductImage
-                      src={galleryImages[activeImageIdx] || galleryImages[0] || imageUrl}
-                      alt={productName}
-                      className="ilmic-product-gallery__main-frame"
-                    />
-                    <span className={`absolute top-3 left-3 text-[9px] font-black px-2.5 py-1 rounded-full border uppercase tracking-wider shadow-sm ${colors.badge} ${colors.border}`}>
-                      {catName}
-                    </span>
-                  </div>
-
-                  {/* 4-angle thumbnails (1 mandatory + 3 optional) */}
-                  <div className="ilmic-product-gallery__thumbs">
-                    {Array.from({ length: 4 }).map((_, idx) => {
-                      const thumbSrc = galleryImages[idx];
-                      const isActive = idx === activeImageIdx;
-                      const angleLabels = ["Main", "Angle 2", "Angle 3", "Angle 4"];
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => thumbSrc && setActiveImageIdx(idx)}
-                          disabled={!thumbSrc}
-                          className={`ilmic-product-gallery__thumb ${
-                            isActive ? "ilmic-product-gallery__thumb--active" : ""
-                          } ${thumbSrc ? "" : "ilmic-product-gallery__thumb--empty"}`}
-                          aria-label={`Product image ${idx + 1}`}
-                          aria-pressed={isActive}
-                        >
-                          {thumbSrc ? (
-                            <img
-                              src={thumbSrc}
-                              alt={`${productName} thumbnail ${idx + 1}`}
-                              loading="lazy"
-                            />
-                          ) : (
-                            <span className="ilmic-product-gallery__thumb-placeholder">
-                              <span className="ilmic-product-gallery__thumb-placeholder-icon">+</span>
-                              <span>{angleLabels[idx]}</span>
-                            </span>
-                          )}
-                          {thumbSrc && (
-                            <span className="ilmic-product-gallery__thumb-label">
-                              {angleLabels[idx]}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
+              <div className="bg-white rounded-2xl border border-slate-100 p-5 sm:p-8 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                {/* Left: Product Gallery (~42-45%) */}
+                <div className="lg:col-span-5 xl:col-span-5 flex flex-col items-center justify-center w-full min-w-0">
+                  <ProductGallery images={galleryImages} title={productName} />
                 </div>
 
-                {/* Right: Spec Details & Sourcing CTA */}
-                <div className="md:col-span-6 space-y-4 sm:space-y-6 min-w-0">
+                {/* Right: Spec Details & Sourcing CTA (~55-58%) */}
+                <div className="lg:col-span-7 xl:col-span-7 space-y-4 sm:space-y-6 min-w-0">
                   <div>
                     <span className="text-[9px] font-bold uppercase tracking-wider text-[#0F4C81] bg-[#0F4C81]/10 px-2.5 py-1 rounded-md border border-[#0F4C81]/15 inline-block">
                       {catName} Category
