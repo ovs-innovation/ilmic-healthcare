@@ -38,6 +38,10 @@ const IlmicProductCard = ({
       ? product.category
       : getTitle(product?.category?.name) || product?.category || "";
 
+  const price = Number(product?.price || product?.prices?.price || 0);
+  const originalPrice = Number(product?.originalPrice ?? product?.prices?.originalPrice ?? 0);
+  const showOriginalPrice = originalPrice > price;
+
   const imageSrc =
     product?.image && !Array.isArray(product.image)
       ? product.image
@@ -71,7 +75,7 @@ const IlmicProductCard = ({
         <ProductImage
           src={imageSrc}
           alt={title}
-          aspectRatioClass="aspect-[4/3] h-[300px] sm:h-[320px]"
+          aspectRatioClass="aspect-[4/3] h-[200px] sm:h-[220px]"
           paddingClass="p-5 sm:p-6"
           bgClass="bg-slate-50/90"
           className="group-hover:scale-[1.03] transition-transform duration-500"
@@ -98,9 +102,20 @@ const IlmicProductCard = ({
               {strength}
             </span>
           ) : null}
-          <span className="inline-flex items-center min-h-[22px] px-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-slate-500 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
-            Price: On Enquiry
-          </span>
+          {price > 0 ? (
+            <span className="inline-flex items-center gap-1.5 min-h-[22px] px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[9px] sm:text-[10px] font-black tracking-wider">
+              ₹{price.toLocaleString("en-IN")}
+              {showOriginalPrice && (
+                <span className="line-through text-slate-400 font-semibold text-[8px]">
+                  ₹{originalPrice.toLocaleString("en-IN")}
+                </span>
+              )}
+            </span>
+          ) : (
+            <span className="inline-flex items-center min-h-[22px] px-2.5 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-slate-500 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
+              Price: On Enquiry
+            </span>
+          )}
         </div>
 
         {/* Product Title (Max 2 lines) */}
@@ -115,12 +130,32 @@ const IlmicProductCard = ({
 
         {/* Composition (Max 2 lines line-clamp) */}
         {composition ? (
-          <p className="ilmic-product-card__composition text-slate-500 leading-relaxed text-xs sm:text-sm break-words line-clamp-2 min-h-[2.5rem] mb-4">
+          <p className="ilmic-product-card__composition text-slate-500 leading-relaxed text-xs sm:text-sm break-words line-clamp-2 min-h-[2.5rem] mb-3">
             {composition}
           </p>
         ) : (
-          <div className="min-h-[2.5rem] mb-4" />
+          <div className="min-h-[2.5rem] mb-3" />
         )}
+
+        {/* Price Display */}
+        <div className="flex items-baseline justify-between gap-2 my-2.5">
+          {price > 0 ? (
+            <div className="flex items-baseline gap-2 flex-wrap">
+              <span className="text-base sm:text-lg font-black text-[#0F4C81]">
+                ₹{price.toLocaleString("en-IN")}
+              </span>
+              {showOriginalPrice && (
+                <span className="text-xs text-slate-400 line-through font-semibold">
+                  ₹{originalPrice.toLocaleString("en-IN")}
+                </span>
+              )}
+            </div>
+          ) : (
+            <span className="text-[10px] font-extrabold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md uppercase tracking-wider">
+              Price on Request
+            </span>
+          )}
+        </div>
 
         {/* Action Buttons (Aligned at bottom via margin-top: auto) */}
         <div className="ilmic-product-card__actions relative z-20 flex flex-col sm:flex-row gap-2 mt-auto pt-4 border-t border-slate-100">
