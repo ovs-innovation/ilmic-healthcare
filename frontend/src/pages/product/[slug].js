@@ -24,6 +24,7 @@ import {
 import { FaWhatsapp, FaGlobe } from "react-icons/fa";
 import { getProductImageSrc } from "@utils/productImage";
 import ProductGallery from "@components/product/ProductGallery";
+import ProductCard from "@components/product/ProductCard";
 import CatalogProductImage from "@components/ui/CatalogProductImage";
 import CatalogReadMore from "@components/ui/CatalogReadMore";
 
@@ -245,6 +246,29 @@ const ProductScreen = ({ product, relatedProducts }) => {
                     <h1 className="text-xl sm:text-3xl font-extrabold text-slate-800 tracking-tight leading-tight mt-3 break-words">
                       {productName}
                     </h1>
+
+                    {/* Price Tag */}
+                    <div className="mt-3 flex items-baseline gap-3 flex-wrap">
+                      {product.price > 0 ? (
+                        <>
+                          <span className="text-2xl sm:text-3xl font-black text-[#0F4C81]">
+                            ₹{Number(product.price).toLocaleString("en-IN")}
+                          </span>
+                          {product.originalPrice > product.price && (
+                            <span className="text-base font-bold text-slate-400 line-through">
+                              ₹{Number(product.originalPrice).toLocaleString("en-IN")}
+                            </span>
+                          )}
+                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                            Inclusive of Taxes
+                          </span>
+                        </>
+                      ) : (
+                        <span className="inline-block text-xs font-extrabold text-[#0F4C81] bg-[#0F4C81]/8 border border-[#0F4C81]/20 px-3 py-1 rounded-md uppercase tracking-wider">
+                          Price on Request
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 border-t border-b border-slate-100 py-4 sm:py-5">
@@ -338,6 +362,12 @@ const ProductScreen = ({ product, relatedProducts }) => {
                   <div className="bg-slate-50/50 p-3.5 sm:p-4 rounded-xl border border-slate-100/50 min-w-0">
                     <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Sourcing Availability</span>
                     <span className="text-xs font-bold text-emerald-600 mt-1 block">{product.availability || "Global Distribution"}</span>
+                  </div>
+                  <div className="bg-slate-50/50 p-3.5 sm:p-4 rounded-xl border border-slate-100/50 min-w-0">
+                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Price (INR)</span>
+                    <span className="text-xs font-bold text-[#0F4C81] mt-1 block">
+                      {product.price > 0 ? `₹${Number(product.price).toLocaleString("en-IN")}` : "Price on Request"}
+                    </span>
                   </div>
                   {product.dosageForm && (
                     <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100/50">
@@ -610,32 +640,19 @@ const ProductScreen = ({ product, relatedProducts }) => {
           {/* Section 5: Related Products Section */}
           {relatedProducts?.length > 0 && (
             <div className="space-y-6 mt-16 border-t border-slate-100 pt-10">
-              <div className="pb-3 flex items-center justify-between">
-                <h2 className="text-base font-black text-slate-800 uppercase tracking-wider">Related {catName} Medicines</h2>
-                <Link href="/products" className="text-xs font-bold text-[#0F4C81] hover:text-orange-500 transition-colors uppercase tracking-widest">
+              <div className="pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-base sm:text-lg font-black text-slate-800 uppercase tracking-wider">Related {catName} Medicines</h2>
+                  <p className="text-xs text-slate-500 font-medium mt-0.5">Explore similar formulations and specialty treatments</p>
+                </div>
+                <Link href="/products" className="text-xs font-bold text-[#0F4C81] hover:text-orange-500 transition-colors uppercase tracking-widest shrink-0">
                   View All Products →
                 </Link>
               </div>
-              <div className="ilmic-catalog-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-                {relatedProducts.map((p) => {
-                  const pCatName = getTitleString(p.category?.name || p.category) || catName;
-                  const pColors = catColorMap[pCatName] || colors;
-                  const pImg = getDetailProductImage(p);
-                  const pTitle = getTitleString(p.title) || p.name || "";
-                  return (
-                    <Link
-                      key={p._id}
-                      href={`/product/${p.slug}`}
-                      className="flex flex-col group border-2 border-[#c9a066]/55 rounded-sm bg-white overflow-hidden hover:border-[#b8860b]/80 transition-all duration-300 text-center"
-                    >
-                      <CatalogProductImage src={pImg} alt={pTitle} />
-                      <div className="ilmic-catalog-card-body">
-                        <h4 className="ilmic-catalog-card-title">{pTitle}</h4>
-                        <CatalogReadMore decorative />
-                      </div>
-                    </Link>
-                  );
-                })}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+                {relatedProducts.map((p) => (
+                  <ProductCard key={p._id} product={p} forceEnquiry={false} />
+                ))}
               </div>
             </div>
           )}
@@ -666,7 +683,7 @@ export const getServerSideProps = async (context) => {
       });
       relatedProducts = (relatedRes.products || [])
         .filter((p) => p._id !== productData._id)
-        .slice(0, 5);
+        .slice(0, 4);
     } catch (e) {
       console.error("Error fetching related products:", e);
     }

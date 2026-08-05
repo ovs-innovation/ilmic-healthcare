@@ -280,6 +280,50 @@ const ProductDrawer = ({ id }) => {
               </div>
             </div>
 
+            <SectionHeader title="Pricing & Inventory" />
+
+            <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
+              <LabelArea label="Selling Price (₹)" />
+              <div className="col-span-8 sm:col-span-4">
+                <InputArea
+                  register={register}
+                  label="Selling Price"
+                  name="price"
+                  type="number"
+                  placeholder="e.g. 1500 (Enter 0 or leave empty for Price on Request)"
+                />
+                <Error errorName={errors.price} />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
+              <LabelArea label="MRP / Original Price (₹)" />
+              <div className="col-span-8 sm:col-span-4">
+                <InputArea
+                  register={register}
+                  label="Original Price"
+                  name="originalPrice"
+                  type="number"
+                  placeholder="e.g. 2000 (Shown strikethrough if greater than selling price)"
+                />
+                <Error errorName={errors.originalPrice} />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
+              <LabelArea label="Stock Quantity" />
+              <div className="col-span-8 sm:col-span-4">
+                <InputArea
+                  register={register}
+                  label="Stock"
+                  name="stock"
+                  type="number"
+                  placeholder="e.g. 100"
+                />
+                <Error errorName={errors.stock} />
+              </div>
+            </div>
+
             <SectionHeader title="Medicine Info" />
 
             <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">

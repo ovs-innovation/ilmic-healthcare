@@ -265,7 +265,7 @@ const ProductCard = ({
           onClick={navigateToProduct}
           className="relative w-full flex-shrink-0 cursor-pointer bg-slate-50/90 border-b border-slate-100 overflow-hidden"
         >
-          <div className="relative w-full aspect-[4/3] h-[300px] sm:h-[320px] flex items-center justify-center p-5 sm:p-6">
+          <div className="relative w-full aspect-[4/3] h-[200px] sm:h-[220px] flex items-center justify-center p-4 sm:p-5">
             <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap gap-1 pointer-events-none max-w-full">
               {showOriginalPrice && (
                 <span className="bg-[#8B1A2E] text-white text-[8px] sm:text-[9px] font-black px-2 py-0.5 rounded-full shadow-md uppercase tracking-wider shrink-0">
@@ -343,7 +343,7 @@ const ProductCard = ({
           </div>
 
           {/* Specs grid - hidden on mobile, visible on tablet/desktop */}
-          <div className="hidden sm:grid grid-cols-2 gap-x-3 gap-y-2 border-t border-b border-slate-100 py-3 mb-4 text-[10px] sm:text-[11px] text-slate-500 font-medium">
+          <div className="hidden sm:grid grid-cols-2 gap-x-3 gap-y-2 border-t border-b border-slate-100 py-3 mb-3 text-[10px] sm:text-[11px] text-slate-500 font-medium">
             <div className="flex flex-col">
               <span className="text-[8px] uppercase tracking-wider text-slate-400 font-bold mb-0.5">Strength</span>
               <span className="font-extrabold text-slate-700">{product.strength || "N/A"}</span>
@@ -358,8 +358,28 @@ const ProductCard = ({
             </div>
           </div>
 
+          {/* Price Display */}
+          <div className="flex items-baseline justify-between gap-2 my-2 min-h-[1.5rem]">
+            {price > 0 ? (
+              <div className="flex items-baseline gap-2 flex-wrap">
+                <span className="text-base sm:text-lg font-black text-[#0F4C81]">
+                  {currency}{price.toLocaleString("en-IN")}
+                </span>
+                {showOriginalPrice && (
+                  <span className="text-xs text-slate-400 line-through font-semibold">
+                    {currency}{originalPrice.toLocaleString("en-IN")}
+                  </span>
+                )}
+              </div>
+            ) : (
+              <span className="text-[10px] font-extrabold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md uppercase tracking-wider">
+                Price on Request
+              </span>
+            )}
+          </div>
+
           {/* Action Buttons */}
-          <div className="flex flex-col gap-2 w-full mt-auto pt-4 border-t border-slate-50">
+          <div className="flex flex-col gap-2 w-full mt-auto pt-3 border-t border-slate-50">
             <button
               onClick={(e) => {
                 e.stopPropagation();
