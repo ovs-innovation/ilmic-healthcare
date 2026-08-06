@@ -537,20 +537,29 @@ const ProductDrawer = ({ id }) => {
             </div>
 
             <div className="grid grid-cols-6 gap-3 md:gap-5 xl:gap-6 lg:gap-6 mb-6">
-              <LabelArea label="Homepage Label" />
-              <div className="col-span-8 sm:col-span-4">
-                <select
-                  {...register("type")}
-                  className="border text-sm block w-full bg-gray-100 border-gray-200 rounded-md p-2"
-                  name="type"
-                  defaultValue={values?.type || "normal"}
-                >
-                  <option value="normal">Normal</option>
-                  <option value="popular">Popular</option>
-                  <option value="trending">Trending</option>
-                  <option value="new">New Arrival</option>
-                </select>
-                <p className="text-xs text-gray-400 mt-1">Optional â€” feature on homepage sections.</p>
+              <LabelArea label="Homepage Sections" />
+              <div className="col-span-8 sm:col-span-4 space-y-3 pt-1">
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    {...register("showInHeroProducts")}
+                    className="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4"
+                  />
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                    Show in Hero Products
+                  </span>
+                </label>
+                <label className="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    {...register("showInMoreProducts")}
+                    className="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4"
+                  />
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-200">
+                    Show in More Products
+                  </span>
+                </label>
+                <p className="text-xs text-gray-400">Control product visibility on homepage sections.</p>
               </div>
             </div>
 

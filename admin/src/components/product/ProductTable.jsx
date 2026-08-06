@@ -125,6 +125,17 @@ const ProductTable = ({ products, isCheck, setIsCheck }) => {
                   : "No highlights"}
               </span>
             </TableCell>
+            <TableCell className="text-center">
+              {product.showInHeroProducts && product.showInMoreProducts ? (
+                <Badge type="warning">Hero | More</Badge>
+              ) : product.showInHeroProducts ? (
+                <Badge type="primary">Hero</Badge>
+              ) : product.showInMoreProducts ? (
+                <Badge type="success">More</Badge>
+              ) : (
+                <span className="text-xs text-gray-400 font-mono">-</span>
+              )}
+            </TableCell>
             {/* <TableCell>
               {product.stock > 0 ? (
                 <Badge type="success">{t("Selling")}</Badge>

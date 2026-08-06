@@ -22,7 +22,7 @@ const getTitle = (obj) => {
   return obj.en || Object.values(obj)[0] || "";
 };
 
-const Home = ({ products, services }) => {
+const Home = ({ heroProducts = [], moreProducts = [], services = [] }) => {
   const { settings } = useIlmicSettings();
   const heroSlides =
     settings?.hero?.slides?.length > 0
@@ -32,23 +32,17 @@ const Home = ({ products, services }) => {
   const categories = settings?.popularCategories?.items || ilmicDefaults.popularCategories.items;
   const displayServices = services?.length ? services : tourismServicesFallback;
 
+  const displayHero = Array.isArray(heroProducts) ? heroProducts : [];
+  const displayMore = Array.isArray(moreProducts) ? moreProducts : [];
+
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false);
   const [genericEnquiryOpen, setGenericEnquiryOpen] = useState(false);
-
-
 
   const handleEnquire = (product) => {
     setSelectedProduct(product);
     setEnquiryModalOpen(true);
   };
-
-  // Storefront products from database only (no static/mock fallbacks)
-  const displayProducts = (products || []).slice(0, 12);
-  let heroDisplay = displayProducts.filter((p) => p.featured !== false).slice(0, 5);
-  if (heroDisplay.length === 0 && displayProducts.length > 0) {
-    heroDisplay = displayProducts.slice(0, 5);
-  }
 
   const generalPlaceholder = {
     _id: "general",
@@ -71,11 +65,13 @@ const Home = ({ products, services }) => {
 
       <TreatmentCategories items={categories} title={settings?.popularCategories?.title} />
 
-      <HeroProducts products={heroDisplay} onEnquire={handleEnquire} />
+      {displayHero.length > 0 && (
+        <HeroProducts products={displayHero} onEnquire={handleEnquire} />
+      )}
 
-      {displayProducts.length > 5 && (
+      {displayMore.length > 0 && (
         <TreatmentPackages
-          products={displayProducts}
+          products={displayMore}
           onEnquire={handleEnquire}
           title="More Products"
         />
@@ -102,17 +98,20 @@ const withTimeout = (promise, ms = 4000) =>
   ]);
 
 export const getServerSideProps = async () => {
-  const [productsResult, servicesResult] = await Promise.allSettled([
-    withTimeout(ProductServices.getAllProducts({ limit: 20 }), 4000),
+  const [heroResult, moreResult, servicesResult] = await Promise.allSettled([
+    withTimeout(ProductServices.getHeroProducts(), 4000),
+    withTimeout(ProductServices.getMoreProducts(), 4000),
     withTimeout(ServiceServices.getShowingServices(), 4000),
   ]);
 
-  const productsRes = productsResult.status === "fulfilled" ? productsResult.value : null;
+  const heroRes = heroResult.status === "fulfilled" ? heroResult.value : null;
+  const moreRes = moreResult.status === "fulfilled" ? moreResult.value : null;
   const servicesRes = servicesResult.status === "fulfilled" ? servicesResult.value : null;
 
   return {
     props: {
-      products: productsRes?.products || [],
+      heroProducts: Array.isArray(heroRes) ? heroRes : (heroRes?.products || []),
+      moreProducts: Array.isArray(moreRes) ? moreRes : (moreRes?.products || []),
       services: Array.isArray(servicesRes) ? servicesRes : [],
     },
   };

@@ -231,6 +231,8 @@ const useProductSubmit = (id, selectedServices = []) => {
         image: imageUrl || [],
         status: data.status || "show",
         type: data.type || "normal",
+        showInHeroProducts: Boolean(data.showInHeroProducts),
+        showInMoreProducts: Boolean(data.showInMoreProducts),
         manufacturer: data.manufacturer || "",
         strength: data.strength || "",
         storage: data.storage || "",
@@ -313,6 +315,8 @@ const useProductSubmit = (id, selectedServices = []) => {
           seoTitle: data.seoTitle || resData.seoTitle || "",
           seoDescription: data.seoDescription || resData.seoDescription || "",
           seoKeywords: data.seoKeywords || resData.seoKeywords || "",
+          showInHeroProducts: data.showInHeroProducts !== undefined ? Boolean(data.showInHeroProducts) : Boolean(resData.showInHeroProducts),
+          showInMoreProducts: data.showInMoreProducts !== undefined ? Boolean(data.showInMoreProducts) : Boolean(resData.showInMoreProducts),
           customSections: Array.isArray(resData.customSections)
             ? resData.customSections
             : [],
@@ -390,6 +394,8 @@ const useProductSubmit = (id, selectedServices = []) => {
       setValue("route", "");
       setValue("availability", "");
       setValue("coldChain", false);
+      setValue("showInHeroProducts", false);
+      setValue("showInMoreProducts", false);
       setValue("seoTitle", "");
       setValue("seoDescription", "");
       setValue("seoKeywords", "");
@@ -512,6 +518,8 @@ const useProductSubmit = (id, selectedServices = []) => {
             setValue("route", res.route || "");
             setValue("availability", res.availability || "");
             setValue("coldChain", Boolean(res.coldChain));
+            setValue("showInHeroProducts", Boolean(res.showInHeroProducts));
+            setValue("showInMoreProducts", Boolean(res.showInMoreProducts));
             setValue("seoTitle", res.seoTitle || "");
             setValue("seoDescription", res.seoDescription || "");
             setValue("seoKeywords", res.seoKeywords || "");

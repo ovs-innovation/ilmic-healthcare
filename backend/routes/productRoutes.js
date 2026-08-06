@@ -17,12 +17,16 @@ const {
   getProductsByType,
   getProductsByService,
   uploadProductImage,
+  getHeroProducts,
+  getMoreProducts,
 } = require("../controller/productController");
 const { adminOnly } = require("../config/auth");
 
 // Public storefront reads
 router.get("/show", getShowingProducts);
 router.get("/store", getShowingStoreProducts);
+router.get("/hero", getHeroProducts);
+router.get("/more", getMoreProducts);
 router.get("/tag", getProductsByTag);
 router.get("/type", getProductsByType);
 router.get("/service", getProductsByService);

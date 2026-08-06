@@ -57,6 +57,14 @@ const ProductServices = {
   getProductBySlug: async (slug) => {
     return requests.get(`/products/product/${slug}`);
   },
+
+  getHeroProducts: async () => {
+    return requests.get("/products/hero");
+  },
+
+  getMoreProducts: async () => {
+    return requests.get("/products/more");
+  },
 };
 
 export default ProductServices;

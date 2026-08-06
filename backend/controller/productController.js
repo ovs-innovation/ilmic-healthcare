@@ -355,6 +355,8 @@ const updateProduct = async (req, res) => {
       product.seoTitle = req.body.seoTitle || "";
       product.seoDescription = req.body.seoDescription || "";
       product.seoKeywords = req.body.seoKeywords || "";
+      product.showInHeroProducts = req.body.showInHeroProducts !== undefined ? Boolean(req.body.showInHeroProducts) : product.showInHeroProducts;
+      product.showInMoreProducts = req.body.showInMoreProducts !== undefined ? Boolean(req.body.showInMoreProducts) : product.showInMoreProducts;
 
       // Recalculate basePrice if price and gstPercentage are present
       const currentPrice = Number(req.body.price || product.price || 0);
@@ -377,6 +379,7 @@ const updateProduct = async (req, res) => {
         });
       }
 
+      product.updatedAt = new Date();
       await product.save();
       console.log(`[Product Save] Saved updated MongoDB image for product ${product._id}:`, JSON.stringify(product.image));
       res.send({ data: product, message: "Product updated successfully!" });
@@ -744,6 +747,40 @@ const uploadProductImage = async (req, res) => {
   }
 };
 
+const getProductsByHomepageSection = async (sectionField, limitCount = 10) => {
+  return Product.find({
+    status: "show",
+    [sectionField]: true,
+  })
+    .populate({ path: "category", select: "_id name slug" })
+    .populate({ path: "categories", select: "_id name slug" })
+    .populate({ path: "services", select: "_id name slug" })
+    .sort({ updatedAt: -1, createdAt: -1, _id: -1 })
+    .limit(limitCount);
+};
+
+const getHeroProducts = async (req, res) => {
+  try {
+    const products = await getProductsByHomepageSection("showInHeroProducts", 6);
+    res.send(products);
+  } catch (err) {
+    res.status(500).send({
+      message: err.message,
+    });
+  }
+};
+
+const getMoreProducts = async (req, res) => {
+  try {
+    const products = await getProductsByHomepageSection("showInMoreProducts", 9);
+    res.send(products);
+  } catch (err) {
+    res.status(500).send({
+      message: err.message,
+    });
+  }
+};
+
 module.exports = {
   addProduct,
   addAllProducts,
@@ -761,6 +798,9 @@ module.exports = {
   getProductsByType,
   getProductsByService,
   uploadProductImage,
+  getHeroProducts,
+  getMoreProducts,
 };
+
 
 

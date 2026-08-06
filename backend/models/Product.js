@@ -122,6 +122,15 @@ const productSchema = new mongoose.Schema(
       enum: ["normal", "popular", "trending", "new"],
     },
 
+    showInHeroProducts: {
+      type: Boolean,
+      default: false,
+    },
+    showInMoreProducts: {
+      type: Boolean,
+      default: false,
+    },
+
     services: [
       {
         type: mongoose.Schema.Types.ObjectId,

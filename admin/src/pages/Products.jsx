@@ -11,6 +11,7 @@ import {
   Card,
   CardBody,
   Pagination,
+  Badge,
 } from "@windmill/react-ui";
 import { useTranslation } from "react-i18next";
 import { FiPlus, FiEdit, FiTrash2, FiZoomIn } from "react-icons/fi";
@@ -313,6 +314,22 @@ const Products = () => {
                     </div>
                   </div>
 
+                  {/* Homepage Sections */}
+                  <div className="text-[11px] text-gray-500 flex items-center justify-between py-1">
+                    <span className="text-[9px] text-gray-400 uppercase font-black tracking-widest">Homepage Sections:</span>
+                    <div>
+                      {product.showInHeroProducts && product.showInMoreProducts ? (
+                        <Badge type="warning">Hero | More</Badge>
+                      ) : product.showInHeroProducts ? (
+                        <Badge type="primary">Hero</Badge>
+                      ) : product.showInMoreProducts ? (
+                        <Badge type="success">More</Badge>
+                      ) : (
+                        <span className="text-xs text-gray-400 font-mono">-</span>
+                      )}
+                    </div>
+                  </div>
+
                   {/* Highlights */}
                   {productHighlights && (
                     <div className="text-[11px] text-gray-550 dark:text-gray-350 bg-gray-50 dark:bg-gray-750 p-2 rounded-xl">
@@ -382,6 +399,7 @@ const Products = () => {
                   <TableCell>Price</TableCell>
                   <TableCell>Min Order Qty</TableCell>
                   <TableCell>Highlights</TableCell>
+                  <TableCell className="text-center">Homepage Sections</TableCell>
                   <TableCell className="text-center">{t("DetailsTbl")}</TableCell>
                   <TableCell className="text-center">
                     {t("PublishedTbl")}
