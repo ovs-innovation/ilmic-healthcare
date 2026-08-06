@@ -35,6 +35,9 @@ const Navbar = () => {
   const [consultationModalOpen, setConsultationModalOpen] = useState(false);
   const [consultationPageType, setConsultationPageType] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
+  const [isVisible, setIsVisible] = useState(true);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const lastScrollY = useRef(0);
   const productsDropdownRef = useRef(null);
   const servicesDropdownRef = useRef(null);
   const productsTimeoutRef = useRef(null);
@@ -138,6 +141,47 @@ const Navbar = () => {
     };
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const prevScrollY = lastScrollY.current;
+      const diff = currentScrollY - prevScrollY;
+
+      setIsScrolled(currentScrollY > 20);
+
+      if (mobileMenuOpen) {
+        setIsVisible(true);
+        return;
+      }
+
+      if (currentScrollY <= 80) {
+        setIsVisible(true);
+        lastScrollY.current = currentScrollY;
+        return;
+      }
+
+      // Ignore small scroll jitter < 3px
+      if (Math.abs(diff) < 3) {
+        return;
+      }
+
+      if (diff > 0) {
+        // Scrolling down -> hide navbar
+        setIsVisible(false);
+        setProductsOpen(false);
+        setServicesOpen(false);
+      } else {
+        // Scrolling up -> show navbar
+        setIsVisible(true);
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { name: "About Us", href: "/about-us" },
     { name: "Contact Us", href: "/contact-us" },
@@ -170,32 +214,37 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Top utility bar — reference exact */}
-      <div className="bg-[#0c4a6e] text-white text-[11px] font-medium hidden lg:block border-b border-white/5">
-        <div className="max-w-[1320px] mx-auto px-6 flex items-center justify-between h-9">
-          <span className="flex items-center gap-1.5 opacity-95">
-            <FiShield className="w-3 h-3 text-[#7ec8e3]" />
-            Oncology <span className="opacity-50 mx-0.5">•</span> General Pharma <span className="opacity-50 mx-0.5">•</span> Surgical
-          </span>
-          <span className="flex items-center gap-1.5 opacity-95">
-            <FiGlobe className="w-3 h-3 text-[#7ec8e3]" />
-            International Export Markets
-          </span>
-          <div className="flex items-center gap-5">
-            <a href="mailto:info.ilmichealthcare@gmail.com" className="flex items-center gap-1.5 hover:text-white transition-colors opacity-95">
-              <FiMail className="w-3 h-3 text-[#7ec8e3]" />
-              info.ilmichealthcare@gmail.com
-            </a>
-            <a href="tel:+918810272080" className="flex items-center gap-1.5 hover:text-white transition-colors opacity-95">
-              <FiPhoneCall className="w-3 h-3 text-[#7ec8e3]" />
-              +91 88102 72080
-            </a>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 bg-white transition-transform duration-300 ease-in-out ${
+          isScrolled ? "shadow-md" : ""
+        } ${isVisible ? "translate-y-0" : "-translate-y-full"}`}
+      >
+        {/* Top utility bar */}
+        <div className="bg-[#0c4a6e] text-white text-[11px] font-medium hidden lg:block border-b border-white/5">
+          <div className="max-w-[1320px] mx-auto px-6 flex items-center justify-between h-9">
+            <span className="flex items-center gap-1.5 opacity-95">
+              <FiShield className="w-3 h-3 text-[#7ec8e3]" />
+              Oncology <span className="opacity-50 mx-0.5">•</span> General Pharma <span className="opacity-50 mx-0.5">•</span> Surgical
+            </span>
+            <span className="flex items-center gap-1.5 opacity-95">
+              <FiGlobe className="w-3 h-3 text-[#7ec8e3]" />
+              International Export Markets
+            </span>
+            <div className="flex items-center gap-5">
+              <a href="mailto:info.ilmichealthcare@gmail.com" className="flex items-center gap-1.5 hover:text-white transition-colors opacity-95">
+                <FiMail className="w-3 h-3 text-[#7ec8e3]" />
+                info.ilmichealthcare@gmail.com
+              </a>
+              <a href="tel:+918810272080" className="flex items-center gap-1.5 hover:text-white transition-colors opacity-95">
+                <FiPhoneCall className="w-3 h-3 text-[#7ec8e3]" />
+                +91 88102 72080
+              </a>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Main navbar */}
-      <header className="sticky top-0 z-50 bg-white border-b border-[#e2edf5] shadow-[0_1px_0_rgba(0,0,0,0.04)]">
+        {/* Main navbar */}
+        <div className="border-b border-[#e2edf5] shadow-[0_1px_0_rgba(0,0,0,0.04)]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6">
           <div className="hidden lg:grid lg:grid-cols-[250px_1fr_auto] lg:items-center lg:gap-4 h-[84px]">
             {/* Logo */}
@@ -330,7 +379,11 @@ const Navbar = () => {
             </div>
           </div>
         </div>
-      </header>
+      </div>
+    </header>
+
+      {/* Spacer for fixed navbar height */}
+      <div className="h-[84px] lg:h-[120px]" />
 
       {mobileMenuOpen && (
         <div className="llmic-mobile-menu lg:hidden">
