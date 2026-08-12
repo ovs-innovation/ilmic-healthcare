@@ -43,11 +43,12 @@ const LeadDetails = () => {
     setError("");
     try {
       const data = await LeadServices.getLeadById(id);
-      if (data) {
-        setLead(data);
-        setStatus(data.status || "pending");
-        setAssignedTo(data.assignedTo || "");
-        setAdminNotes(data.adminNotes || "");
+      const leadData = data?.lead || data;
+      if (leadData && (leadData._id || leadData.name || leadData.email)) {
+        setLead(leadData);
+        setStatus(leadData.status || "pending");
+        setAssignedTo(leadData.assignedTo || "");
+        setAdminNotes(leadData.adminNotes || "");
       } else {
         setError("Enquiry not found");
       }
