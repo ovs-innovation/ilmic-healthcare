@@ -363,7 +363,7 @@ const HospitalAccessoriesSupply = () => {
                     Request Quotation
                   </button>
                   <a
-                    href="tel:+91800000000"
+                    href="tel:+918810272080"
                     className="px-6 py-4 bg-ilmic-blue-soft hover:bg-ilmic-blue-light text-ilmic-blue font-bold rounded-xl transition-all flex items-center gap-2"
                   >
                     Talk to Procurement Team

@@ -298,7 +298,7 @@ const HospitalManagement = () => {
                   Request Consultation <FiArrowRight />
                 </button>
                 <a
-                  href="tel:+91800000000" // Replace with direct contact number or action
+                  href="tel:+918810272080"
                   className="px-6 py-4 bg-white border border-ilmic-border hover:bg-ilmic-blue-soft text-ilmic-text font-bold rounded-xl transition-all flex items-center gap-2 hover:-translate-y-0.5 transform"
                 >
                   Talk to Our Experts

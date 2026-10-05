@@ -440,7 +440,7 @@ const MedicalTourism = () => {
                   Book Consultation
                 </button>
                 <a 
-                  href="https://wa.me/919999999999" 
+                  href="https://wa.me/918810272080?text=Hello%20ILMIC%20Health%20Care%2C%20I%20am%20inquiring%20about%20Medical%20Tourism%20services." 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="inline-flex items-center justify-center bg-white hover:bg-ilmic-blue-soft border-2 border-ilmic-blue text-ilmic-blue px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-xs sm:text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
@@ -1039,11 +1039,11 @@ const MedicalTourism = () => {
                 <div className="space-y-3.5 pt-4">
                   <div className="flex items-center gap-3">
                     <FiPhone className="w-4 h-4 text-blue-200" />
-                    <span className="text-xs font-bold text-blue-50">+91 99999 99999</span>
+                    <span className="text-xs font-bold text-blue-50">+91 88102 72080 / +91 92171 74829</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <FiMail className="w-4 h-4 text-blue-200" />
-                    <span className="text-xs font-bold text-blue-50">tourism@ilmichealthcare.com</span>
+                    <span className="text-xs font-bold text-blue-50">info.ilmichealthcare@gmail.com</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <FiMapPin className="w-4 h-4 text-blue-200" />
@@ -1054,13 +1054,13 @@ const MedicalTourism = () => {
 
               <div className="pt-8 border-t border-white/10 flex flex-wrap gap-4">
                 <a 
-                  href="tel:+919999999999" 
+                  href="tel:+918810272080" 
                   className="bg-white hover:bg-blue-50 text-ilmic-blue font-black px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider shadow-sm transition-all duration-300"
                 >
                   Call Helpline
                 </a>
                 <a 
-                  href="https://wa.me/919999999999" 
+                  href="https://wa.me/918810272080?text=Hello%20ILMIC%20Health%20Care%2C%20I%20am%20inquiring%20about%20Medical%20Tourism%20services." 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="bg-emerald-500 hover:bg-emerald-600 text-white font-black px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider shadow-sm transition-all duration-300"
