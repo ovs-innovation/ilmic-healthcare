@@ -21,7 +21,10 @@ const mergeSettings = (remote, defaults) => {
       ctaPrimary: { ...defaults.hero?.ctaPrimary, ...remote.hero?.ctaPrimary },
       ctaSecondary: { ...defaults.hero?.ctaSecondary, ...remote.hero?.ctaSecondary },
       slides:
-        Array.isArray(remote.hero?.slides) && remote.hero.slides.length > 0
+        Array.isArray(remote.hero?.slides) &&
+        remote.hero.slides.length > 0 &&
+        !remote.hero.slides[0]?.titleLine2?.includes("2021") &&
+        !remote.hero.slides[0]?.titleText?.includes("2021")
           ? remote.hero.slides
           : defaults.hero?.slides,
       features:

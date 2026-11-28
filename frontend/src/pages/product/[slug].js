@@ -247,27 +247,11 @@ const ProductScreen = ({ product, relatedProducts }) => {
                       {productName}
                     </h1>
 
-                    {/* Price Tag */}
+                    {/* Sourcing / Enquiry Tag */}
                     <div className="mt-3 flex items-baseline gap-3 flex-wrap">
-                      {product.price > 0 ? (
-                        <>
-                          <span className="text-2xl sm:text-3xl font-black text-[#0F4C81]">
-                            ₹{Number(product.price).toLocaleString("en-IN")}
-                          </span>
-                          {product.originalPrice > product.price && (
-                            <span className="text-base font-bold text-slate-400 line-through">
-                              ₹{Number(product.originalPrice).toLocaleString("en-IN")}
-                            </span>
-                          )}
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                            Inclusive of Taxes
-                          </span>
-                        </>
-                      ) : (
-                        <span className="inline-block text-xs font-extrabold text-[#0F4C81] bg-[#0F4C81]/8 border border-[#0F4C81]/20 px-3 py-1 rounded-md uppercase tracking-wider">
-                          Price on Request
-                        </span>
-                      )}
+                      <span className="inline-block text-xs font-extrabold text-[#0F4C81] bg-[#0F4C81]/8 border border-[#0F4C81]/20 px-3 py-1.5 rounded-md uppercase tracking-wider">
+                        Wholesale & Export Pricing: On Enquiry
+                      </span>
                     </div>
                   </div>
 
@@ -364,9 +348,9 @@ const ProductScreen = ({ product, relatedProducts }) => {
                     <span className="text-xs font-bold text-emerald-600 mt-1 block">{product.availability || "Global Distribution"}</span>
                   </div>
                   <div className="bg-slate-50/50 p-3.5 sm:p-4 rounded-xl border border-slate-100/50 min-w-0">
-                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Price (INR)</span>
+                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Pricing</span>
                     <span className="text-xs font-bold text-[#0F4C81] mt-1 block">
-                      {product.price > 0 ? `₹${Number(product.price).toLocaleString("en-IN")}` : "Price on Request"}
+                      On Enquiry
                     </span>
                   </div>
                   {product.dosageForm && (

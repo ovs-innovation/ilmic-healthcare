@@ -294,10 +294,10 @@ const AboutUs = () => {
               </h2>
               <div className="space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base">
                 <p>
-                  <strong>ILMIC HEALTH CARE PVT. LTD.</strong> was incorporated on <strong>28th August 2021</strong> under the Companies Act, 2013 and is registered with the Registrar of Companies, Delhi & NCR.
+                  Under the visionary leadership of our Managing Director, <strong>Mr. Maroof Reza</strong>, ILMIC Health Care is driven by over <strong>20+ years of extensive leadership and cross-industry experience</strong>. His distinguished global career encompasses diverse ventures across international markets, including prominent enterprises in <strong>Hong Kong</strong>, executive leadership in the global <strong>hospitality industry</strong>, and comprehensive hospital management.
                 </p>
                 <p>
-                  Since its establishment, the company has remained dedicated exclusively to the healthcare sector, serving both domestic and international markets with high-grade integrity and standard operations.
+                  Leveraging two decades of multinational expertise and business acumen, he directs ILMIC with high-grade integrity and standard operations, successfully serving domestic markets across India and expanding to key healthcare destinations worldwide.
                 </p>
                 <p className="font-semibold text-slate-900 mb-2">Our diverse business interests include:</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2">

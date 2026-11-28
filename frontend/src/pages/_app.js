@@ -21,7 +21,6 @@ import { SidebarProvider } from "@context/SidebarContext";
 import { WishlistProvider } from "@context/WishlistContext";
 import { IlmicSettingsProvider } from "@context/IlmicSettingsContext";
 import SettingServices from "@services/SettingServices";
-import SplashLoader from "@components/preloader/SplashLoader";
 
 let persistor = persistStore(store);
 
@@ -46,12 +45,8 @@ const AppCartProvider = ({ children }) => {
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
   const [storeSetting, setStoreSetting] = useState(null);
-  // Don't hydrate heavy page under the video — main-thread jank = video pause
-  const [splashDone, setSplashDone] = useState(false);
 
   useEffect(() => {
-    if (!splashDone) return undefined;
-
     const fetchStoreSettings = async () => {
       try {
         const settings = await queryClient.fetchQuery({
@@ -81,35 +76,30 @@ function MyApp({ Component, pageProps }) {
     };
 
     fetchStoreSettings();
-  }, [splashDone, router]);
+  }, [router]);
 
   return (
-    <>
-      <SplashLoader onDone={() => setSplashDone(true)} />
-      {splashDone ? (
-        <QueryClientProvider client={queryClient}>
-          <SessionProvider refetchOnWindowFocus={false} refetchInterval={0}>
-            <UserProvider>
-              <Provider store={store}>
-                <PersistGate loading={null} persistor={persistor}>
-                  <SidebarProvider>
-                    <WishlistProvider>
-                      <IlmicSettingsProvider>
-                        <AppCartProvider>
-                          <SessionSync />
-                          <DefaultSeo />
-                          <Component {...pageProps} />
-                        </AppCartProvider>
-                      </IlmicSettingsProvider>
-                    </WishlistProvider>
-                  </SidebarProvider>
-                </PersistGate>
-              </Provider>
-            </UserProvider>
-          </SessionProvider>
-        </QueryClientProvider>
-      ) : null}
-    </>
+    <QueryClientProvider client={queryClient}>
+      <SessionProvider refetchOnWindowFocus={false} refetchInterval={0}>
+        <UserProvider>
+          <Provider store={store}>
+            <PersistGate loading={null} persistor={persistor}>
+              <SidebarProvider>
+                <WishlistProvider>
+                  <IlmicSettingsProvider>
+                    <AppCartProvider>
+                      <SessionSync />
+                      <DefaultSeo />
+                      <Component {...pageProps} />
+                    </AppCartProvider>
+                  </IlmicSettingsProvider>
+                </WishlistProvider>
+              </SidebarProvider>
+            </PersistGate>
+          </Provider>
+        </UserProvider>
+      </SessionProvider>
+    </QueryClientProvider>
   );
 }
 

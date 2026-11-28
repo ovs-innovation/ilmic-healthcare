@@ -243,7 +243,14 @@ const getIlmicHomepageSetting = async (req, res) => {
     if (!doc?.setting) {
       return res.send(ilmicHomepageDefaults);
     }
-    res.send({ ...ilmicHomepageDefaults, ...doc.setting });
+    const merged = { ...ilmicHomepageDefaults, ...doc.setting };
+    if (
+      merged?.hero?.slides?.[0]?.titleLine2?.includes("2021") ||
+      merged?.hero?.slides?.[0]?.titleText?.includes("2021")
+    ) {
+      merged.hero.slides = ilmicHomepageDefaults.hero.slides;
+    }
+    res.send(merged);
   } catch (err) {
     res.status(500).send({ message: err.message });
   }

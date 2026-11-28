@@ -35,12 +35,11 @@ const ilmicHomepageDefaults = {
         tagline: "ILMIC Health Care Pvt. Ltd.",
         titleLine1: "Trusted Pharmaceutical",
         titleHighlight: "Exporter & Supplier",
-        titleLine2: "Since 2021.",
+        titleLine2: "Across India & Overseas • 20+ Years Exp • 2,000+ Clients.",
         subtitle:
-          "Oncology, General Pharma & Surgical products — exporting to Dubai, Africa, CIS countries and beyond.",
-        cities: "Delhi (India) · Luanda (Angola) · Global Export Markets",
-        bgImage:
-          "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
+          "Supplying high-grade oncology, general pharma & surgical products across all of India and exporting overseas with 20+ years expertise and 2,000+ satisfied clients.",
+        cities: "Pan-India Delivery · Global Export · 20+ Years Exp · 2,000+ Clients",
+        bgImage: "/hero-medicines.png",
         badge: {
           icon: "shield",
           title: "Quality You Can Trust",
@@ -48,25 +47,24 @@ const ilmicHomepageDefaults = {
         },
       },
       {
-        tagline: "Global Partnerships",
-        titleText: "Building Trusted Healthcare Partnerships Worldwide.",
+        tagline: "20+ Years Industry Experience",
+        titleText: "Pan-India Distribution & International Healthcare Supply.",
         subtitle:
-          "Long-term hospital supply, distributor partnerships, and collaborative healthcare solutions across international markets.",
-        cities: "Dubai · Angola · Africa · CIS Countries",
+          "Supplying 2,000+ hospitals, pharmacies, and global partners across 20+ countries with assured quality and regulatory compliance.",
+        cities: "All India Delivery · Dubai · Africa · CIS Countries · Global",
         bgImage:
-          "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
         badge: {
-          icon: "handshake",
-          title: "Partnership You Can Rely On",
-          desc: "Handshake-ready support for hospitals, pharmacies & distributors.",
+          icon: "service",
+          title: "2,000+ Global Clients",
+          desc: "Dedicated healthcare distribution with cold-chain security.",
         },
-        theme: "handshake",
       },
       {
         tagline: "Complete Healthcare Services",
         titleText: "Pharma Export · Medical Tourism · Hospital Management.",
         subtitle:
-          "From oncology medicines to medical visa assistance and 50+ hospital management projects — one partner for your healthcare needs.",
+          "From oncology medicines to medical visa assistance and 50+ hospital management projects — backed by 20+ years of proven leadership.",
         cities: "India HQ · Angola Branch · Worldwide Service Network",
         bgImage:
           "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=1200&q=85",

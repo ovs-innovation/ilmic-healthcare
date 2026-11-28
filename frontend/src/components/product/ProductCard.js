@@ -358,25 +358,7 @@ const ProductCard = ({
             </div>
           </div>
 
-          {/* Price Display */}
-          <div className="flex items-baseline justify-between gap-2 my-2 min-h-[1.5rem]">
-            {price > 0 ? (
-              <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="text-base sm:text-lg font-black text-[#0F4C81]">
-                  {currency}{price.toLocaleString("en-IN")}
-                </span>
-                {showOriginalPrice && (
-                  <span className="text-xs text-slate-400 line-through font-semibold">
-                    {currency}{originalPrice.toLocaleString("en-IN")}
-                  </span>
-                )}
-              </div>
-            ) : (
-              <span className="text-[10px] font-extrabold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md uppercase tracking-wider">
-                Price on Request
-              </span>
-            )}
-          </div>
+
 
           {/* Action Buttons */}
           <div className="flex flex-col gap-2 w-full mt-auto pt-3 border-t border-slate-50">

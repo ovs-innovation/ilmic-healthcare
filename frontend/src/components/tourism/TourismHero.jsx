@@ -20,15 +20,15 @@ import Image from "next/image";
 import "swiper/css";
 
 const SLIDER_IMAGES = [
-  "/im1.jpg",
-  "/im2.jpg",
-  "/im3.jpg",
-  "/im4.jpg"
+  "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
+  "/hero-medicines.png",
+  "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=1200&q=85",
+  "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=1200&q=85",
 ];
 
 const FALLBACK_IMAGES = [
   "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
-  "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=85",
+  "/hero-medicines.png",
   "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=1200&q=85",
 ];
 
@@ -44,12 +44,23 @@ const BUBBLES = Array.from({ length: 8 }, (_, idx) => {
 });
 
 const getHeadline = (slide) => {
-  if (slide?.titleLine1 && slide?.titleHighlight) {
-    return `${slide.titleLine1} ${slide.titleHighlight}${
-      slide.titleLine2 ? ` ${slide.titleLine2}` : "."
-    }`;
+  const t1 = slide?.titleLine1 || "";
+  const th = slide?.titleHighlight || "";
+  let t2 = slide?.titleLine2 || "";
+  let tt = slide?.titleText || "";
+
+  // Replace outdated 2021 texts from database or cache with the requested headline
+  if (t2.includes("2021") || t2.includes("Since 2021")) {
+    t2 = "Across India & Overseas • 20+ Years Exp • 2,000+ Clients.";
   }
-  return slide?.titleText || "Trusted Pharmaceutical Exporter & Supplier Since 2021.";
+  if (tt.includes("2021") || tt.includes("Since 2021")) {
+    tt = "Trusted Pharmaceutical Exporter & Supplier Across India & Overseas • 20+ Years Exp • 2,000+ Clients.";
+  }
+
+  if (t1 && th) {
+    return `${t1} ${th}${t2 ? ` ${t2}` : "."}`;
+  }
+  return tt || "Trusted Pharmaceutical Exporter & Supplier Across India & Overseas • 20+ Years Exp • 2,000+ Clients.";
 };
 
 const BadgeIcon = ({ type }) => {
@@ -484,9 +495,9 @@ const TourismHero = ({
 
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#6b8499]">
               {[
-                { icon: FiFileText, text: "Price: On Enquiry" },
-                { icon: FiPackage, text: "Bulk Orders" },
-                { icon: FiGlobe, text: "Export Documentation Support" },
+                { icon: FiGlobe, text: "Pan-India & Global Export" },
+                { icon: FiShield, text: "20+ Years Experience" },
+                { icon: FiPackage, text: "2,000+ Trusted Clients" },
               ].map(({ icon: Icon, text }, i) => (
                 <span key={text} className="inline-flex items-center gap-1">
                   {i > 0 && <span className="text-[#c5d9e8]">|</span>}
