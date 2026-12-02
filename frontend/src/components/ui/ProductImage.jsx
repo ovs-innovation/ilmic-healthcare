@@ -12,6 +12,7 @@ const ProductImage = ({
   loading = "lazy",
   fallbackSrc,
   priority = false,
+  shrinkWrap = false,
   onClick,
 }) => {
   const [imgError, setImgError] = useState(false);
@@ -49,7 +50,11 @@ const ProductImage = ({
               setImgError(true);
             }
           }}
-          className={`w-full h-full object-contain object-center transition-opacity duration-300 ${
+          className={`${
+            shrinkWrap
+              ? "w-auto h-auto max-w-full max-h-full rounded-lg"
+              : "w-full h-full"
+          } object-contain object-center transition-opacity duration-300 ${
             isLoaded ? "opacity-100" : "opacity-0"
           } ${className}`}
         />

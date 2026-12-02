@@ -43,24 +43,44 @@ const BUBBLES = Array.from({ length: 8 }, (_, idx) => {
   return { idx, size, left, duration, delay, driftX, hasIcon };
 });
 
+const cleanTitleLine2 = (text) => {
+  if (!text) return "";
+  let clean = text;
+  if (clean.includes("•")) {
+    clean = clean.split("•")[0].trim();
+  }
+  if (clean.includes("2021") || clean.includes("Since 2021")) {
+    clean = "Across India & Overseas.";
+  }
+  if (!clean.endsWith(".") && clean.length > 0) {
+    clean += ".";
+  }
+  return clean;
+};
+
 const getHeadline = (slide) => {
   const t1 = slide?.titleLine1 || "";
   const th = slide?.titleHighlight || "";
   let t2 = slide?.titleLine2 || "";
   let tt = slide?.titleText || "";
 
-  // Replace outdated 2021 texts from database or cache with the requested headline
+  if (t2.includes("•")) {
+    t2 = t2.split("•")[0].trim();
+  }
   if (t2.includes("2021") || t2.includes("Since 2021")) {
-    t2 = "Across India & Overseas • 20+ Years Exp • 2,000+ Clients.";
+    t2 = "Across India & Overseas.";
+  }
+  if (tt.includes("•")) {
+    tt = tt.split("•")[0].trim();
   }
   if (tt.includes("2021") || tt.includes("Since 2021")) {
-    tt = "Trusted Pharmaceutical Exporter & Supplier Across India & Overseas • 20+ Years Exp • 2,000+ Clients.";
+    tt = "Trusted Pharmaceutical Exporter & Supplier Across India & Overseas.";
   }
 
   if (t1 && th) {
     return `${t1} ${th}${t2 ? ` ${t2}` : "."}`;
   }
-  return tt || "Trusted Pharmaceutical Exporter & Supplier Across India & Overseas • 20+ Years Exp • 2,000+ Clients.";
+  return tt || "Trusted Pharmaceutical Exporter & Supplier Across India & Overseas.";
 };
 
 const BadgeIcon = ({ type }) => {
@@ -425,25 +445,33 @@ const TourismHero = ({
         ))}
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 relative z-10 pt-8 sm:pt-10 pb-24 sm:pb-28 lg:pt-12 lg:pb-32">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 relative z-10 pt-5 sm:pt-6 pb-12 sm:pb-14 lg:pt-7 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 items-center">
           <div className="max-w-[560px] w-full order-2 lg:order-1">
             <div className="ilmic-hero-carousel__copy" key={`copy-${current}`}>
-              <p className="text-[14px] sm:text-[16px] font-black uppercase tracking-[0.22em] text-ilmic-blue mb-3">
+              <p className="text-[13px] sm:text-[14.5px] font-black uppercase tracking-[0.2em] text-ilmic-blue mb-2.5">
                 {activeSlide.tagline || "ILMIC HEALTH CARE PVT. LTD."}
               </p>
 
-              <h1 className="text-[1.65rem] sm:text-[2.5rem] lg:text-[2.75rem] font-extrabold text-[#0c2d4a] leading-[1.18] tracking-tight mb-4">
-                {headline}
-              </h1>
+              {activeSlide.titleLine1 && activeSlide.titleHighlight ? (
+                <h1 className="text-[1.85rem] sm:text-[2.35rem] lg:text-[2.55rem] font-extrabold text-[#0c2d4a] leading-[1.18] tracking-tight mb-3">
+                  {activeSlide.titleLine1}{" "}
+                  <span className="text-ilmic-blue">{activeSlide.titleHighlight}</span>{" "}
+                  {cleanTitleLine2(activeSlide.titleLine2)}
+                </h1>
+              ) : (
+                <h1 className="text-[1.85rem] sm:text-[2.35rem] lg:text-[2.55rem] font-extrabold text-[#0c2d4a] leading-[1.18] tracking-tight mb-3">
+                  {headline}
+                </h1>
+              )}
 
-              <p className="text-[14px] sm:text-[15px] text-[#5a7285] leading-relaxed mb-5 max-w-[500px]">
+              <p className="text-[14.5px] sm:text-[15.5px] text-[#526e82] leading-relaxed mb-4 max-w-[520px]">
                 {activeSlide.subtitle}
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-semibold text-[#1a3a52] mb-7">
-              {(activeSlide.cities || "Delhi (India) · Luanda (Angola) · Global Export Markets")
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] sm:text-[13.5px] font-semibold text-[#1a3a52] mb-5">
+              {(activeSlide.cities || "Pan-India Delivery · Global Export · 20+ Years Exp · 2,000+ Clients")
                 .split("·")
                 .map((label) => label.trim())
                 .filter(Boolean)
@@ -451,6 +479,8 @@ const TourismHero = ({
                   <span key={label} className="inline-flex items-center gap-1.5">
                     {label.toLowerCase().includes("global") ? (
                       <FiGlobe className="w-3.5 h-3.5 text-ilmic-blue" />
+                    ) : label.toLowerCase().includes("years") || label.toLowerCase().includes("client") ? (
+                      <FiShield className="w-3.5 h-3.5 text-ilmic-blue" />
                     ) : (
                       <FiMapPin className="w-3.5 h-3.5 text-ilmic-blue" />
                     )}
@@ -459,12 +489,12 @@ const TourismHero = ({
                 ))}
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 mb-7">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
               {ctaPrimary && (
                 <button
                   type="button"
                   onClick={onEnquiry}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-ilmic-blue text-white text-[13px] font-bold hover:bg-ilmic-blue/90 w-full sm:w-auto shadow-md"
+                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-ilmic-blue text-white text-[13.5px] font-bold hover:bg-ilmic-blue/90 w-full sm:w-auto shadow-sm"
                 >
                   <FiSend className="w-4 h-4" />
                   {ctaPrimary.text}
@@ -474,7 +504,7 @@ const TourismHero = ({
                 <button
                   type="button"
                   onClick={onEnquiry}
-                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-white border border-[#b8d4e8] text-ilmic-blue text-[13px] font-bold hover:bg-[#f0f7fc] w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-white border border-[#b8d4e8] text-ilmic-blue text-[13.5px] font-bold hover:bg-[#f0f7fc] w-full sm:w-auto"
                 >
                   {activeSlide.theme === "handshake" ? (
                     <FaHandshake className="w-4 h-4" />
@@ -486,25 +516,11 @@ const TourismHero = ({
               )}
               <a
                 href={`tel:${tel}`}
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-white border border-[#b8d4e8] text-[#1a3a52] text-[13px] font-bold hover:border-ilmic-blue hover:text-ilmic-blue w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-white border border-[#b8d4e8] text-[#1a3a52] text-[13.5px] font-bold hover:border-ilmic-blue hover:text-ilmic-blue w-full sm:w-auto"
               >
                 <FiPhoneCall className="w-4 h-4 text-ilmic-blue" />
                 Call Now
               </a>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-[#6b8499]">
-              {[
-                { icon: FiGlobe, text: "Pan-India & Global Export" },
-                { icon: FiShield, text: "20+ Years Experience" },
-                { icon: FiPackage, text: "2,000+ Trusted Clients" },
-              ].map(({ icon: Icon, text }, i) => (
-                <span key={text} className="inline-flex items-center gap-1">
-                  {i > 0 && <span className="text-[#c5d9e8]">|</span>}
-                  <Icon className="w-3.5 h-3.5 text-ilmic-blue" />
-                  {text}
-                </span>
-              ))}
             </div>
 
           </div>

@@ -246,7 +246,8 @@ const getIlmicHomepageSetting = async (req, res) => {
     const merged = { ...ilmicHomepageDefaults, ...doc.setting };
     if (
       merged?.hero?.slides?.[0]?.titleLine2?.includes("2021") ||
-      merged?.hero?.slides?.[0]?.titleText?.includes("2021")
+      merged?.hero?.slides?.[0]?.titleText?.includes("2021") ||
+      merged?.hero?.slides?.[0]?.titleLine2?.includes("20+ Years")
     ) {
       merged.hero.slides = ilmicHomepageDefaults.hero.slides;
     }

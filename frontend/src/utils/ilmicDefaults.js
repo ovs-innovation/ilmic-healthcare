@@ -18,10 +18,10 @@ const ilmicDefaults = {
         tagline: "ILMIC Health Care Pvt. Ltd.",
         titleLine1: "Trusted Pharmaceutical",
         titleHighlight: "Exporter & Supplier",
-        titleLine2: "Across India & Overseas • 20+ Years Exp • 2,000+ Clients.",
+        titleLine2: "Across India & Overseas.",
         subtitle:
-          "Supplying high-grade oncology, general pharma & surgical products across all of India and exporting overseas with 20+ years expertise and 2,000+ satisfied clients.",
-        cities: "Pan-India Delivery · Global Export · 20+ Years Exp · 2,000+ Clients",
+          "Supplying high-grade oncology, general pharma & surgical products across India and exporting overseas with certified quality standards.",
+        cities: "Pan-India Delivery · Global Export · WHO-GMP Assured",
         bgImage: "/hero-medicines.png",
         badge: {
           icon: "shield",

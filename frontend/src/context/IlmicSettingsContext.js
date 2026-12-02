@@ -24,7 +24,8 @@ const mergeSettings = (remote, defaults) => {
         Array.isArray(remote.hero?.slides) &&
         remote.hero.slides.length > 0 &&
         !remote.hero.slides[0]?.titleLine2?.includes("2021") &&
-        !remote.hero.slides[0]?.titleText?.includes("2021")
+        !remote.hero.slides[0]?.titleText?.includes("2021") &&
+        !remote.hero.slides[0]?.titleLine2?.includes("20+ Years")
           ? remote.hero.slides
           : defaults.hero?.slides,
       features:

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FiArrowRight, FiMessageSquare, FiShield } from "react-icons/fi";
+import { FiArrowRight, FiGlobe, FiMessageSquare, FiPackage, FiShield } from "react-icons/fi";
 import { getProductImageSrc } from "@utils/productImage";
 import ProductImage from "@components/ui/ProductImage";
 
@@ -17,22 +17,22 @@ const getDescription = (obj) => {
 
 const CATEGORY_STYLES = {
   Oncology: {
-    bg: "bg-purple-50",
-    text: "text-purple-700",
-    border: "border-purple-200/80",
-    dot: "bg-purple-500",
+    bg: "bg-[#E8F2FC]",
+    text: "text-[#0B2948]",
+    border: "border-[#C5DCF2]",
+    dot: "bg-[#14599B]",
   },
   "General Pharma": {
-    bg: "bg-blue-50",
-    text: "text-[#0F4C81]",
-    border: "border-blue-200/80",
-    dot: "bg-[#0F4C81]",
+    bg: "bg-white",
+    text: "text-[#14599B]",
+    border: "border-[#C7DDF2]",
+    dot: "bg-[#14599B]",
   },
   Surgical: {
-    bg: "bg-rose-50",
-    text: "text-rose-700",
-    border: "border-rose-200/80",
-    dot: "bg-rose-500",
+    bg: "bg-[#EFF4F9]",
+    text: "text-[#0B2948]",
+    border: "border-[#CBD9E7]",
+    dot: "bg-[#0B2948]",
   },
 };
 
@@ -64,6 +64,7 @@ const IlmicProductCard = ({
     typeof product?.category === "string"
       ? product.category
       : getTitle(product?.category?.name) || product?.category || "";
+  const showWhoGmp = product?.whoGmp !== false;
 
   const imageSrc =
     product?.image && !Array.isArray(product.image)
@@ -72,128 +73,233 @@ const IlmicProductCard = ({
 
   const catStyle =
     CATEGORY_STYLES[category] || {
-      bg: "bg-blue-50",
-      text: "text-[#0F4C81]",
-      border: "border-blue-200/80",
-      dot: "bg-[#0F4C81]",
+      bg: "bg-[#EBF4FA]",
+      text: "text-[#14599B]",
+      border: "border-[#C7DDF2]",
+      dot: "bg-[#14599B]",
     };
 
   const productHref = product?.slug ? `/product/${product.slug}` : null;
 
+  const renderBadgeRow = () => (
+    <div className="flex items-center justify-between gap-2 min-h-[26px]">
+      {category ? (
+        <span
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-[0.07em] border shadow-sm ${catStyle.bg} ${catStyle.text} ${catStyle.border}`}
+        >
+          <span className={`w-1.5 h-1.5 rounded-full ${catStyle.dot}`} />
+          {category}
+        </span>
+      ) : (
+        <span />
+      )}
+
+      {showWhoGmp && (
+        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9.5px] font-bold uppercase tracking-[0.06em] bg-white text-[#0B2948] border border-[#D5E5F2] shadow-sm">
+          <FiShield className="w-3 h-3 text-[#14599B] shrink-0" /> WHO-GMP
+        </span>
+      )}
+    </div>
+  );
+
+  const renderActions = (compact = false) => (
+    <div className="ilmic-product-card__actions relative z-20 flex items-center gap-2">
+      {onEnquire && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onEnquire(product);
+          }}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#14599B] hover:bg-[#0B2948] text-white text-[11px] font-bold uppercase tracking-[0.06em] shadow-sm hover:shadow transition-all duration-200 cursor-pointer flex-1 whitespace-nowrap ${
+            compact ? "h-9 px-3" : "h-10 px-3 sm:px-4"
+          }`}
+        >
+          <FiMessageSquare className="w-3.5 h-3.5 shrink-0" />
+          <span>Send Enquiry</span>
+        </button>
+      )}
+      {productHref && (
+        <Link
+          href={productHref}
+          onClick={(e) => e.stopPropagation()}
+          className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-white hover:bg-[#F3F8FD] border border-[#C7DDF2] hover:border-[#14599B] text-[#0B2948] hover:text-[#14599B] text-[11px] font-bold uppercase tracking-[0.06em] transition-all duration-200 cursor-pointer whitespace-nowrap group/details relative z-20 ${
+            compact ? "h-9 px-3" : "h-10 px-3 sm:px-3.5"
+          } ${onEnquire ? "shrink-0" : "flex-1"}`}
+        >
+          <span>View Details</span>
+          <FiArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/details:translate-x-0.5" />
+        </Link>
+      )}
+    </div>
+  );
+
+  if (layout === "compact") {
+    return (
+      <article
+        className={`ilmic-product-card group relative bg-white rounded-[18px] border border-[#D8E7F5] overflow-hidden shadow-[0_2px_12px_-2px_rgba(11,41,72,0.05)] hover:shadow-[0_14px_30px_-8px_rgba(20,89,155,0.14)] hover:-translate-y-0.5 hover:border-[#14599B]/55 transition-all duration-300 ease-out flex flex-col sm:flex-row w-full h-full min-w-0 ${
+          productHref ? "cursor-pointer" : ""
+        } ${className}`}
+      >
+        {productHref && (
+          <Link
+            href={productHref}
+            className="absolute inset-0 z-10 rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14599B]"
+            aria-label={`View details for ${title}`}
+          />
+        )}
+
+        {/* Left Packaging Gallery Well */}
+        <div className="sm:w-[205px] md:w-[220px] bg-gradient-to-b from-[#F4F8FD] to-[#F9FCFF] border-b sm:border-b-0 sm:border-r border-[#E4EFF9] p-3.5 shrink-0 flex items-center justify-center">
+          <div className="w-full h-[175px] sm:h-full sm:min-h-[205px] rounded-xl bg-white border border-[#E1EDF8] p-2.5 flex items-center justify-center overflow-hidden shadow-[0_1px_4px_rgba(11,41,72,0.03)] group-hover:border-[#C5DDF2] transition-colors duration-300">
+            <ProductImage
+              src={imageSrc}
+              alt={title}
+              aspectRatioClass="h-full"
+              paddingClass="p-0"
+              bgClass="bg-transparent"
+              wrapperClassName="w-full h-full"
+              shrinkWrap
+              className="group-hover:scale-[1.035] transition-transform duration-500 ease-out"
+            />
+          </div>
+        </div>
+
+        {/* Right Structured Specification Column */}
+        <div className="ilmic-product-card__content flex-1 min-w-0 p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div className="mb-2.5">{renderBadgeRow()}</div>
+
+            <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#334155] text-[10px] font-bold uppercase tracking-wider">
+                {dosageForm}
+              </span>
+              {strength ? (
+                <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EBF4FA] text-[#14599B] border border-[#D5E5F2] text-[10px] font-bold uppercase tracking-wider">
+                  {strength}
+                </span>
+              ) : null}
+            </div>
+
+            <h3 className="ilmic-product-card__title font-extrabold text-[#0B2948] text-base sm:text-[17px] leading-snug tracking-[-0.01em] group-hover:text-[#14599B] transition-colors break-words line-clamp-1">
+              {title}
+            </h3>
+
+            <p className="text-[10.5px] font-semibold text-[#5A7394] uppercase tracking-[0.06em] mt-0.5 mb-2.5 truncate">
+              {manufacturer}
+            </p>
+
+            <div className="bg-[#F5F9FD] border border-[#E1ECF7] rounded-xl px-3 py-2 mb-3">
+              <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#5A7394] block mb-0.5">
+                Active Composition
+              </span>
+              <p className="ilmic-product-card__composition text-[#1E293B] font-medium leading-relaxed text-xs break-words line-clamp-2">
+                {composition || "Pharmaceutical grade specialty formulation"}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-auto pt-2.5 border-t border-[#EDF4FA] flex flex-col gap-2.5">
+            <div className="flex items-center justify-between gap-2 text-[10px]">
+              <span className="inline-flex items-center gap-1 font-semibold text-[#0B2948] truncate">
+                <FiGlobe className="w-3 h-3 text-[#14599B] shrink-0" />
+                <span className="truncate">Pan-India &amp; Export Ready</span>
+              </span>
+              <span className="inline-flex items-center gap-1 font-bold text-[#14599B] uppercase tracking-wider shrink-0">
+                <FiPackage className="w-3 h-3 shrink-0" />
+                <span>Bulk Orders</span>
+              </span>
+            </div>
+
+            {renderActions(true)}
+          </div>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <article
-      className={`ilmic-product-card group relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-[0_4px_20px_-4px_rgba(15,23,42,0.06)] hover:shadow-[0_20px_35px_-10px_rgba(15,76,129,0.18)] hover:-translate-y-1.5 hover:border-[#0F4C81]/35 transition-all duration-300 flex flex-col h-full min-w-0 ${
+      className={`ilmic-product-card group relative bg-white rounded-[18px] border border-[#D8E7F5] overflow-hidden shadow-[0_2px_12px_-2px_rgba(11,41,72,0.05)] hover:shadow-[0_16px_32px_-8px_rgba(20,89,155,0.15)] hover:-translate-y-1 hover:border-[#14599B]/55 transition-all duration-300 ease-out flex flex-col w-full h-full min-w-0 ${
         productHref ? "cursor-pointer" : ""
       } ${className}`}
     >
       {productHref && (
         <Link
           href={productHref}
-          className="absolute inset-0 z-10 rounded-2xl"
+          className="absolute inset-0 z-10 rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14599B]"
           aria-label={`View details for ${title}`}
         />
       )}
 
-      {/* Top Accent Line on hover */}
-      <div className="h-1 w-full bg-gradient-to-r from-transparent via-[#0F4C81]/15 to-transparent group-hover:via-[#0F4C81] transition-all duration-500 shrink-0" />
+      {/* Top Showcase Stage: Badges Header + Framed Gallery Well */}
+      <div className="bg-gradient-to-b from-[#F4F8FD] to-[#F9FCFF] border-b border-[#E4EFF9] px-4 pt-3.5 pb-4 shrink-0">
+        <div className="mb-2.5">{renderBadgeRow()}</div>
 
-      {/* Dedicated Image Wrapper with Studio Backdrop */}
-      <div className="relative w-full border-b border-slate-100 shrink-0 overflow-hidden bg-gradient-to-b from-slate-50/90 via-slate-50/60 to-white">
-        <ProductImage
-          src={imageSrc}
-          alt={title}
-          aspectRatioClass="aspect-[4/3] h-[200px] sm:h-[220px]"
-          paddingClass="p-6 sm:p-7"
-          bgClass="bg-transparent"
-          className="group-hover:scale-105 transition-transform duration-500 ease-out"
-        />
-
-        {/* Top Floating Badge Row */}
-        <div className="absolute top-3 inset-x-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
-          {category ? (
-            <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border shadow-xs backdrop-blur-sm ${catStyle.bg} ${catStyle.text} ${catStyle.border}`}
-            >
-              <span className={`w-1.5 h-1.5 rounded-full ${catStyle.dot}`} />
-              {category}
-            </span>
-          ) : <span />}
-
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider bg-white/95 text-slate-600 border border-slate-200/80 shadow-xs backdrop-blur-sm">
-            <FiShield className="w-2.5 h-2.5 text-emerald-600" /> WHO-GMP
-          </span>
+        {/* Crisp Framed White Packaging Well */}
+        <div className="w-full h-[188px] sm:h-[204px] rounded-xl bg-white border border-[#E1EDF8] p-2.5 sm:p-3 flex items-center justify-center overflow-hidden shadow-[0_1px_4px_rgba(11,41,72,0.03)] group-hover:border-[#C5DDF2] transition-colors duration-300">
+          <ProductImage
+            src={imageSrc}
+            alt={title}
+            aspectRatioClass="h-full"
+            paddingClass="p-0"
+            bgClass="bg-transparent"
+            wrapperClassName="w-full h-full"
+            shrinkWrap
+            className="group-hover:scale-[1.035] transition-transform duration-500 ease-out"
+          />
         </div>
       </div>
 
-      {/* Content Area */}
-      <div className="ilmic-product-card__content flex flex-col flex-1 p-5 sm:p-6 min-w-0">
-        {/* Medicine Dosage Badges */}
-        <div className="ilmic-product-card__badges flex flex-wrap items-center gap-1.5 mb-2.5">
-          <span className="inline-flex items-center min-h-[22px] px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold uppercase tracking-wider">
+      {/* Product Specification Content */}
+      <div className="ilmic-product-card__content flex flex-col flex-1 p-4 sm:p-5 min-w-0">
+        {/* Dosage Form & Strength */}
+        <div className="ilmic-product-card__badges flex flex-wrap items-center gap-1.5 min-h-[24px] mb-2">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#334155] text-[10.5px] font-bold uppercase tracking-wider">
             {dosageForm}
           </span>
           {strength ? (
-            <span className="inline-flex items-center min-h-[22px] px-2.5 py-0.5 rounded-md bg-blue-50 text-[#0F4C81] border border-blue-100/80 text-[10px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#EBF4FA] text-[#14599B] border border-[#D5E5F2] text-[10.5px] font-bold uppercase tracking-wider">
               {strength}
             </span>
           ) : null}
         </div>
 
-        {/* Product Title */}
-        <h3 className="ilmic-product-card__title font-extrabold text-slate-900 text-base sm:text-lg leading-snug group-hover:text-[#0F4C81] transition-colors break-words line-clamp-1 min-h-[1.75rem] mb-1">
+        {/* Product Name */}
+        <h3 className="ilmic-product-card__title font-extrabold text-[#0B2948] text-base sm:text-[17.5px] leading-snug tracking-[-0.01em] group-hover:text-[#14599B] transition-colors break-words line-clamp-1 mb-0.5">
           {title}
         </h3>
 
-        {/* Manufacturer */}
-        <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5 truncate">
-          <span className="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0" />
-          <span className="truncate">{manufacturer}</span>
+        {/* Manufacturer Attribution */}
+        <p className="text-[11px] font-semibold text-[#5A7394] uppercase tracking-[0.06em] mb-3 truncate">
+          {manufacturer}
         </p>
 
-        {/* Active Composition Box (Structured, Human-designed) */}
-        <div className="bg-[#F8FAFC] border border-slate-200/70 rounded-xl p-3 my-2 flex-1 min-h-[4.5rem] flex flex-col justify-center">
-          <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-400 block mb-0.5">
+        {/* Active Composition Information Panel */}
+        <div className="bg-[#F5F9FD] border border-[#E1ECF7] rounded-xl px-3.5 py-2.5 mb-3.5 flex-1 min-h-[4.25rem] flex flex-col justify-center">
+          <span className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#5A7394] block mb-0.5">
             Active Composition
           </span>
-          <p className="ilmic-product-card__composition text-slate-700 font-medium leading-relaxed text-xs break-words line-clamp-2">
+          <p className="ilmic-product-card__composition text-[#1E293B] font-medium leading-relaxed text-xs sm:text-[12.5px] break-words line-clamp-2">
             {composition || "Pharmaceutical grade specialty formulation"}
           </p>
         </div>
 
-        {/* Sourcing & Trust Strip */}
-        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 pt-2 pb-3.5 border-t border-slate-100/90 mt-1">
-          <span className="inline-flex items-center gap-1.5 text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-full text-[10px] font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Pan-India & Export Ready
-          </span>
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-            Bulk Orders
-          </span>
-        </div>
+        {/* Footer Strip: Availability & Action Buttons */}
+        <div className="mt-auto pt-3 border-t border-[#EDF4FA] flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F3F8FD] border border-[#DCEAF6] text-[10.5px] font-semibold text-[#0B2948] min-w-0">
+              <FiGlobe className="w-3 h-3 text-[#14599B] shrink-0" />
+              <span className="truncate">Pan-India &amp; Export Ready</span>
+            </span>
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#D5E5F2] text-[10px] font-bold text-[#14599B] uppercase tracking-wider shrink-0">
+              <FiPackage className="w-3 h-3 text-[#14599B] shrink-0" />
+              <span>Bulk Orders</span>
+            </span>
+          </div>
 
-        {/* Action Buttons */}
-        <div className="ilmic-product-card__actions relative z-20 flex items-center gap-2 mt-auto pt-3 border-t border-slate-100">
-          {onEnquire && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onEnquire(product);
-              }}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-xl bg-gradient-to-r from-[#0F4C81] to-[#165a96] hover:from-[#0d3b66] hover:to-[#124d80] text-white text-xs font-bold uppercase tracking-wider shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer flex-1 shrink-0"
-            >
-              <FiMessageSquare className="w-3.5 h-3.5 shrink-0" /> Send Enquiry
-            </button>
-          )}
-          {productHref && (
-            <Link
-              href={productHref}
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 hover:text-[#0F4C81] text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shrink-0 relative z-20"
-            >
-              View Details <FiArrowRight className="w-3.5 h-3.5 shrink-0" />
-            </Link>
-          )}
+          {renderActions(false)}
         </div>
       </div>
     </article>

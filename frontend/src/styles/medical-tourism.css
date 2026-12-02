@@ -2158,3 +2158,59 @@
     display: none !important;
   }
 }
+
+/* ── Featured Hero Products Carousel ────────────────────────── */
+.ilmic-hero-products-carousel .swiper {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.ilmic-hero-products-carousel .swiper-wrapper {
+  align-items: stretch;
+  height: auto !important;
+}
+
+.ilmic-hero-products-carousel .swiper-slide {
+  height: auto !important;
+  display: flex;
+  position: relative;
+}
+
+#ilmic-hero-products-pagination {
+  position: static;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+#ilmic-hero-products-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
+  border-radius: 9999px;
+  background: #c5d9ee;
+  opacity: 1;
+  transition: width 0.25s ease, background-color 0.25s ease;
+  cursor: pointer;
+}
+
+#ilmic-hero-products-pagination .swiper-pagination-bullet:hover {
+  background: #7aa7d6;
+}
+
+#ilmic-hero-products-pagination .swiper-pagination-bullet-active {
+  width: 24px;
+  background: #14599b;
+}
+
+#ilmic-hero-products-pagination.swiper-pagination-lock {
+  display: none;
+}

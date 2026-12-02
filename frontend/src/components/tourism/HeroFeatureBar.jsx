@@ -21,7 +21,7 @@ const HeroFeatureBar = ({ features }) => {
   }));
 
   return (
-    <section className="relative z-20 -mt-8 sm:-mt-12 lg:-mt-[72px] pb-10 lg:pb-14">
+    <section className="relative z-20 -mt-6 sm:-mt-8 lg:-mt-12 pb-8 lg:pb-12">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6">
         <div className="bg-white rounded-2xl border border-[#e8f0f6] shadow-[0_8px_40px_rgba(15,58,102,0.08)] px-6 py-7 sm:px-10 sm:py-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-4">
