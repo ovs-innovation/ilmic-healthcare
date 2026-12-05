@@ -2,7 +2,7 @@ export const ilmicDefaultFaqItems = [
   {
     question: "Where does ILMIC Health Care deliver medicines?",
     answer:
-      "We supply hospitals, pharmacies, clinics, and distributors across Noida, Delhi NCR, Mumbai, Lucknow, Kolkata, Patna, Chandigarh, and pan-India, subject to product availability and regulatory requirements.",
+      "We supply hospitals, pharmacies, clinics, and international distributors across global export markets and India, subject to product availability and regulatory requirements.",
   },
   {
     question: "How do I place an order with ILMIC Health Care?",

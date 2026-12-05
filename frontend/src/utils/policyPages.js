@@ -14,7 +14,7 @@ export const ILMIC_POLICY_CONTACT = {
   address:
     "Delhi, India, India",
   cities:
-    "Noida, Delhi NCR, Mumbai, Lucknow, Kolkata, Patna, Chandigarh & Pan-India",
+    "India HQ, Dubai, Africa, CIS Countries & Global Supply",
 };
 
 export const flattenPolicySections = (sections = []) => {

@@ -237,6 +237,43 @@ const updateStoreCustomizationSetting = async (req, res) => {
 
 const ilmicHomepageDefaults = require("../utils/ilmicHomepageDefaults");
 
+const cleanGlobalSupplyCopy = (text) => {
+  if (typeof text !== "string") return text;
+  return text
+    .replace(/Pan[\s-]*India Distribution/gi, "Global Supply")
+    .replace(/Pan[\s-]*India\s*&\s*Global Reach/gi, "Global Supply & Reach")
+    .replace(
+      /Supplying nationwide across India and exporting worldwide\.?/gi,
+      "Supplying pharmaceuticals and healthcare solutions worldwide."
+    )
+    .replace(/Pan[\s-]*India\s+(Delivery|Supply)/gi, "Global Supply")
+    .replace(/All India Delivery/gi, "Global Supply")
+    .replace(/Pan[\s-]*India/gi, "Global Supply");
+};
+
+const sanitizeSlides = (slides) =>
+  Array.isArray(slides)
+    ? slides.map((s) => ({
+        ...s,
+        tagline: cleanGlobalSupplyCopy(s?.tagline),
+        titleLine1: cleanGlobalSupplyCopy(s?.titleLine1),
+        titleHighlight: cleanGlobalSupplyCopy(s?.titleHighlight),
+        titleLine2: cleanGlobalSupplyCopy(s?.titleLine2),
+        titleText: cleanGlobalSupplyCopy(s?.titleText),
+        subtitle: cleanGlobalSupplyCopy(s?.subtitle),
+        cities: cleanGlobalSupplyCopy(s?.cities),
+      }))
+    : slides;
+
+const sanitizeFeatures = (features) =>
+  Array.isArray(features)
+    ? features.map((f) => ({
+        ...f,
+        title: cleanGlobalSupplyCopy(f?.title),
+        desc: cleanGlobalSupplyCopy(f?.desc),
+      }))
+    : features;
+
 const getIlmicHomepageSetting = async (req, res) => {
   try {
     const doc = await Setting.findOne({ name: "ilmicHomepageSetting" });
@@ -250,6 +287,11 @@ const getIlmicHomepageSetting = async (req, res) => {
       merged?.hero?.slides?.[0]?.titleLine2?.includes("20+ Years")
     ) {
       merged.hero.slides = ilmicHomepageDefaults.hero.slides;
+    } else if (merged?.hero?.slides) {
+      merged.hero.slides = sanitizeSlides(merged.hero.slides);
+    }
+    if (merged?.hero?.features) {
+      merged.hero.features = sanitizeFeatures(merged.hero.features);
     }
     res.send(merged);
   } catch (err) {

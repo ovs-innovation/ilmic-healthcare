@@ -22,7 +22,7 @@ const ilmicHomepageDefaults = {
       },
       {
         icon: "FiTruck",
-        title: "Pan India Supply",
+        title: "Global Supply",
         description: "Cold chain delivery logistics",
       },
     ],
@@ -38,7 +38,7 @@ const ilmicHomepageDefaults = {
         titleLine2: "in India.",
         subtitle:
           "Government-approved pharmaceutical wholesaler supplying hospitals, pharmacies and clinics across India.",
-        cities: "Delhi NCR · Mumbai · Lucknow · Kolkata · Chandigarh · Pan-India",
+        cities: "Delhi NCR · Mumbai · Dubai · Africa · CIS · Global Supply",
         bgImage: "/hero-indian-pharma.png",
       },
       {
@@ -47,8 +47,8 @@ const ilmicHomepageDefaults = {
         titleHighlight: "Assured Supply",
         titleLine2: "Across India.",
         subtitle:
-          "Temperature-controlled logistics for injectable and lifesaving medicines — reliable pan-India distribution.",
-        cities: "Delhi NCR · Mumbai · Lucknow · Kolkata · Pan-India",
+          "Temperature-controlled logistics for injectable and lifesaving medicines — reliable global distribution.",
+        cities: "Delhi NCR · Mumbai · Dubai · CIS · Global Supply",
         bgImage: "/hero-indian-distribution.png",
       },
       {
@@ -57,8 +57,8 @@ const ilmicHomepageDefaults = {
         titleHighlight: "Supply Partner",
         titleLine2: "Since 2016.",
         subtitle:
-          "Ethical wholesale distribution with GDP practices — serving patients, doctors and hospitals nationwide.",
-        cities: "Delhi NCR · Mumbai · Lucknow · Kolkata · Pan-India",
+          "Ethical wholesale distribution with GDP practices — serving patients, doctors and hospitals globally.",
+        cities: "India HQ · Angola Branch · Global Supply Network",
         bgImage: "/about-indian-healthcare.png",
       },
     ],
@@ -169,7 +169,7 @@ const ilmicHomepageDefaults = {
   footer: {
     description:
       "भारत का विश्वसनीय फार्मास्युटिकल वितरक — Oncology, Critical Care, HIV & Specialty medicines. Serving hospitals & pharmacies across India since 2016.",
-    badges: ["Quality Assured", "Pan-India"],
+    badges: ["Quality Assured", "Global Supply"],
     phone: "+91 88102 72080",
     phoneHref: "tel:+9188102 72080",
     email: "info.ilmichealthcare@gmail.com",

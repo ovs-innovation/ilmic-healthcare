@@ -22,7 +22,7 @@ const ilmicHomepageDefaults = {
       },
       {
         icon: "FiTruck",
-        title: "Pan India Supply",
+        title: "Global Supply",
         description: "Cold chain delivery logistics",
       },
     ],
@@ -38,7 +38,7 @@ const ilmicHomepageDefaults = {
         titleLine2: "Across India & Overseas.",
         subtitle:
           "Supplying high-grade oncology, general pharma & surgical products across India and exporting overseas with certified quality standards.",
-        cities: "Pan-India Delivery · Global Export · WHO-GMP Assured",
+        cities: "Global Supply · International Export · WHO-GMP Assured",
         bgImage: "/hero-medicines.png",
         badge: {
           icon: "shield",
@@ -48,10 +48,10 @@ const ilmicHomepageDefaults = {
       },
       {
         tagline: "20+ Years Industry Experience",
-        titleText: "Pan-India Distribution & International Healthcare Supply.",
+        titleText: "Global Supply & International Healthcare Distribution.",
         subtitle:
           "Supplying 2,000+ hospitals, pharmacies, and global partners across 20+ countries with assured quality and regulatory compliance.",
-        cities: "All India Delivery · Dubai · Africa · CIS Countries · Global",
+        cities: "Global Supply · Dubai · Africa · CIS Countries · Worldwide",
         bgImage:
           "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
         badge: {
@@ -183,7 +183,7 @@ const ilmicHomepageDefaults = {
   footer: {
     description:
       "भारत का विश्वसनीय फार्मास्युटिकल वितरक — Oncology, Critical Care, HIV & Specialty medicines. Serving hospitals & pharmacies across India since 2016.",
-    badges: ["Quality Assured", "Pan-India"],
+    badges: ["Quality Assured", "Global Supply"],
     phone: "+91 88102 72080",
     phoneHref: "tel:+9188102 72080",
     email: "info.ilmichealthcare@gmail.com",

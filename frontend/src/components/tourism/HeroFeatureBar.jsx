@@ -3,6 +3,7 @@ import { FiPackage, FiGlobe, FiShield, FiHeadphones } from "react-icons/fi";
 const ICON_BY_TITLE = {
   "Wide Range of Products": FiPackage,
   "Global Reach": FiGlobe,
+  "Global Supply & Reach": FiGlobe,
   "Quality Assurance": FiShield,
   "Dedicated Support": FiHeadphones,
 };

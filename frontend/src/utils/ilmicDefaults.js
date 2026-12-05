@@ -21,7 +21,7 @@ const ilmicDefaults = {
         titleLine2: "Across India & Overseas.",
         subtitle:
           "Supplying high-grade oncology, general pharma & surgical products across India and exporting overseas with certified quality standards.",
-        cities: "Pan-India Delivery · Global Export · WHO-GMP Assured",
+        cities: "Global Supply · International Export · WHO-GMP Assured",
         bgImage: "/hero-medicines.png",
         badge: {
           icon: "shield",
@@ -31,10 +31,10 @@ const ilmicDefaults = {
       },
       {
         tagline: "20+ Years Industry Experience",
-        titleText: "Pan-India Distribution & International Healthcare Supply.",
+        titleText: "Global Supply & International Healthcare Distribution.",
         subtitle:
           "Supplying 2,000+ hospitals, pharmacies, and global partners across 20+ countries with assured quality and regulatory compliance.",
-        cities: "All India Delivery · Dubai · Africa · CIS Countries · Global",
+        cities: "Global Supply · Dubai · Africa · CIS Countries · Worldwide",
         bgImage:
           "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
         badge: {
@@ -59,7 +59,7 @@ const ilmicDefaults = {
       },
     ],
     features: [
-      { title: "Pan-India & Global Reach", desc: "Supplying nationwide across India and exporting worldwide." },
+      { title: "Global Supply & Reach", desc: "Supplying pharmaceuticals and healthcare solutions globally." },
       { title: "20+ Years Experience", desc: "Decades of trusted healthcare leadership and expertise." },
       { title: "2,000+ Trusted Clients", desc: "Serving hospitals, pharmacies, and global distributors." },
       { title: "Quality Assurance", desc: "WHO-GMP certified products with strict quality control." },

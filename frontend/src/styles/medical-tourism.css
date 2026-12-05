@@ -2214,3 +2214,63 @@
 #ilmic-hero-products-pagination.swiper-pagination-lock {
   display: none;
 }
+
+/* ── Branded Product Showcase inside Hero Right Frame ─────── */
+.ilmic-ref-hero__frame.ilmic-ref-hero__frame--compact {
+  min-height: 356px;
+  padding: 10px 10px 10px 22px;
+}
+
+.ilmic-ref-hero__image-wrap.ilmic-ref-hero__image-wrap--branded {
+  height: 325px;
+  min-height: 325px;
+  background: #ffffff;
+}
+
+@media (min-width: 640px) {
+  .ilmic-ref-hero__frame.ilmic-ref-hero__frame--compact {
+    min-height: 388px;
+    padding: 12px 12px 10px 24px;
+  }
+
+  .ilmic-ref-hero__image-wrap.ilmic-ref-hero__image-wrap--branded {
+    height: 355px;
+    min-height: 355px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ilmic-ref-hero__frame.ilmic-ref-hero__frame--compact {
+    min-height: 412px;
+  }
+
+  .ilmic-ref-hero__image-wrap.ilmic-ref-hero__image-wrap--branded {
+    height: 380px;
+    min-height: 380px;
+  }
+}
+
+.ilmic-ref-hero__image-wrap.ilmic-ref-hero__image-wrap--branded img {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.ilmic-hero-showcase-swiper.swiper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  inset: auto;
+}
+
+.ilmic-hero-showcase-swiper .swiper-wrapper {
+  height: 100%;
+  align-items: stretch;
+}
+
+.ilmic-hero-showcase-swiper .swiper-slide {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}

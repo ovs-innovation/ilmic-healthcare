@@ -102,38 +102,60 @@ const IlmicProductCard = ({
     </div>
   );
 
-  const renderActions = (compact = false) => (
-    <div className="ilmic-product-card__actions relative z-20 flex items-center gap-2">
-      {onEnquire && (
-        <button
-          type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            onEnquire(product);
-          }}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#14599B] hover:bg-[#0B2948] text-white text-[11px] font-bold uppercase tracking-[0.06em] shadow-sm hover:shadow transition-all duration-200 cursor-pointer flex-1 whitespace-nowrap ${
-            compact ? "h-9 px-3" : "h-10 px-3 sm:px-4"
-          }`}
-        >
-          <FiMessageSquare className="w-3.5 h-3.5 shrink-0" />
-          <span>Send Enquiry</span>
-        </button>
-      )}
-      {productHref && (
-        <Link
-          href={productHref}
-          onClick={(e) => e.stopPropagation()}
-          className={`inline-flex items-center justify-center gap-1.5 rounded-xl bg-white hover:bg-[#F3F8FD] border border-[#C7DDF2] hover:border-[#14599B] text-[#0B2948] hover:text-[#14599B] text-[11px] font-bold uppercase tracking-[0.06em] transition-all duration-200 cursor-pointer whitespace-nowrap group/details relative z-20 ${
-            compact ? "h-9 px-3" : "h-10 px-3 sm:px-3.5"
-          } ${onEnquire ? "shrink-0" : "flex-1"}`}
-        >
-          <span>View Details</span>
-          <FiArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/details:translate-x-0.5" />
-        </Link>
-      )}
-    </div>
-  );
+  const renderActions = (compact = false) => {
+    const bothActions = Boolean(onEnquire && productHref);
+
+    return (
+      <div
+        className={`ilmic-product-card__actions relative z-20 ${
+          compact
+            ? "flex items-center gap-2"
+            : bothActions
+            ? "grid grid-cols-2 gap-2"
+            : "flex items-center"
+        }`}
+      >
+        {onEnquire && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onEnquire(product);
+            }}
+            className={`inline-flex items-center justify-center gap-1 rounded-xl bg-[#14599B] hover:bg-[#0B2948] text-white font-bold uppercase shadow-sm hover:shadow transition-all duration-200 cursor-pointer whitespace-nowrap min-w-0 ${
+              compact
+                ? "h-9 px-3 flex-1 text-[11px] tracking-[0.05em]"
+                : `h-9 sm:h-10 px-2 text-[10px] sm:text-[10.5px] tracking-[0.02em] ${
+                    bothActions ? "w-full" : "flex-1"
+                  }`
+            }`}
+          >
+            <FiMessageSquare className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+            <span className="truncate">Send Enquiry</span>
+          </button>
+        )}
+        {productHref && (
+          <Link
+            href={productHref}
+            onClick={(e) => e.stopPropagation()}
+            className={`inline-flex items-center justify-center gap-1 rounded-xl bg-white hover:bg-[#F3F8FD] border border-[#C7DDF2] hover:border-[#14599B] text-[#0B2948] hover:text-[#14599B] font-bold uppercase transition-all duration-200 cursor-pointer whitespace-nowrap group/details relative z-20 min-w-0 ${
+              compact
+                ? `h-9 px-3 text-[11px] tracking-[0.05em] ${
+                    onEnquire ? "shrink-0" : "flex-1"
+                  }`
+                : `h-9 sm:h-10 px-2 text-[10px] sm:text-[10.5px] tracking-[0.02em] ${
+                    bothActions ? "w-full" : "flex-1"
+                  }`
+            }`}
+          >
+            <span className="truncate">View Details</span>
+            <FiArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 transition-transform duration-200 group-hover/details:translate-x-0.5" />
+          </Link>
+        )}
+      </div>
+    );
+  };
 
   if (layout === "compact") {
     return (
@@ -204,7 +226,7 @@ const IlmicProductCard = ({
             <div className="flex items-center justify-between gap-2 text-[10px]">
               <span className="inline-flex items-center gap-1 font-semibold text-[#0B2948] truncate">
                 <FiGlobe className="w-3 h-3 text-[#14599B] shrink-0" />
-                <span className="truncate">Pan-India &amp; Export Ready</span>
+                <span className="truncate">Global Supply</span>
               </span>
               <span className="inline-flex items-center gap-1 font-bold text-[#14599B] uppercase tracking-wider shrink-0">
                 <FiPackage className="w-3 h-3 shrink-0" />
@@ -253,7 +275,7 @@ const IlmicProductCard = ({
       </div>
 
       {/* Product Specification Content */}
-      <div className="ilmic-product-card__content flex flex-col flex-1 p-4 sm:p-5 min-w-0">
+      <div className="ilmic-product-card__content flex flex-col flex-1 p-4 xl:p-5 min-w-0">
         {/* Dosage Form & Strength */}
         <div className="ilmic-product-card__badges flex flex-wrap items-center gap-1.5 min-h-[24px] mb-2">
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F1F5F9] text-[#334155] text-[10.5px] font-bold uppercase tracking-wider">
@@ -288,12 +310,12 @@ const IlmicProductCard = ({
 
         {/* Footer Strip: Availability & Action Buttons */}
         <div className="mt-auto pt-3 border-t border-[#EDF4FA] flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F3F8FD] border border-[#DCEAF6] text-[10.5px] font-semibold text-[#0B2948] min-w-0">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F3F8FD] border border-[#DCEAF6] text-[10px] font-semibold text-[#0B2948] whitespace-nowrap min-w-0">
               <FiGlobe className="w-3 h-3 text-[#14599B] shrink-0" />
-              <span className="truncate">Pan-India &amp; Export Ready</span>
+              <span className="truncate">Global Supply</span>
             </span>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#D5E5F2] text-[10px] font-bold text-[#14599B] uppercase tracking-wider shrink-0">
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white border border-[#D5E5F2] text-[9.5px] font-bold text-[#14599B] uppercase tracking-wider whitespace-nowrap shrink-0">
               <FiPackage className="w-3 h-3 text-[#14599B] shrink-0" />
               <span>Bulk Orders</span>
             </span>

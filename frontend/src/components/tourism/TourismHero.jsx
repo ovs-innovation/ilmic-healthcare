@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import Link from "next/link";
 import {
   FiSend,
@@ -7,30 +7,95 @@ import {
   FiGlobe,
   FiShield,
   FiPackage,
-  FiFileText,
   FiArrowRight,
   FiChevronLeft,
   FiChevronRight,
-  FiHeart,
 } from "react-icons/fi";
 import { FaHandshake } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import Image from "next/image";
+import { Autoplay, A11y } from "swiper/modules";
+import { ILMIC_LOGO } from "@utils/ilmicDefaults";
+import { getProductImageSrc } from "@utils/productImage";
+import ProductServices from "@services/ProductServices";
 import "swiper/css";
 
-const SLIDER_IMAGES = [
-  "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
-  "/hero-medicines.png",
-  "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=1200&q=85",
-  "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=1200&q=85",
+const HERO_BRAND_SHOWCASE = [
+  {
+    key: "ezock",
+    tabLabel: "EZOCK 40",
+    matchTerms: ["ezock"],
+    fallbackTitle: "EZOCK 40",
+    fallbackSlug: "ezock-40",
+    fallbackComposition: "Enzalutamide Capsules 40 mg",
+    fallbackCategory: "Oncology",
+    fallbackForm: "Capsule",
+    fallbackStrength: "40 mg",
+    fallbackImage: null,
+  },
+  {
+    key: "cuptain",
+    tabLabel: "CUPTAIN 500",
+    matchTerms: ["cuptain"],
+    fallbackTitle: "CUPTAIN 500",
+    fallbackSlug: "cuptain-500",
+    fallbackComposition: "Capecitabine Tablets IP 500 mg",
+    fallbackCategory: "Oncology",
+    fallbackForm: "Tablet",
+    fallbackStrength: "500 mg",
+    fallbackImage: null,
+  },
+  {
+    key: "pacmic",
+    tabLabel: "PACMIC 300",
+    matchTerms: ["pacmic"],
+    fallbackTitle: "PACMIC 300MG",
+    fallbackSlug: "pacmic-300",
+    fallbackComposition: "Paclitaxel 300 mg / 50 ml IP Injection",
+    fallbackCategory: "Oncology",
+    fallbackForm: "Injection",
+    fallbackStrength: "300 mg",
+    fallbackImage: "/products/pacmic-300.png",
+  },
+  {
+    key: "ctuxil",
+    tabLabel: "CTUXIL 500",
+    matchTerms: ["ctuxil"],
+    fallbackTitle: "CTUXIL 500",
+    fallbackSlug: "ctuxil-500",
+    fallbackComposition: "Cefuroxime Axetil 500 mg Tablets",
+    fallbackCategory: "General Pharma",
+    fallbackForm: "Tablet",
+    fallbackStrength: "500 mg",
+    fallbackImage: "/products/ctuxil-500.png",
+  },
 ];
 
-const FALLBACK_IMAGES = [
-  "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=85",
-  "/hero-medicines.png",
-  "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=1200&q=85",
-];
+const getLocalizedText = (val) => {
+  if (!val) return "";
+  if (typeof val === "string") return val;
+  return val.en || Object.values(val)[0] || "";
+};
+
+const hasExplicitProductImage = (product) => {
+  if (!product) return false;
+  if (Array.isArray(product.image)) return product.image.some((img) => Boolean(img));
+  if (typeof product.image === "string") return product.image.trim().length > 0;
+  return false;
+};
+
+const getCleanBadgeStrength = (raw) => {
+  if (!raw || typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (trimmed.length <= 20) return trimmed;
+  const match = trimmed.match(/\b\d+[\d,.]*\s*(mg|mcg|g|ml|iu|k|iu\/ml)\b/i);
+  return match ? match[0] : "";
+};
+
+const findShowcaseProduct = (pool, matchTerms) =>
+  pool.find((product) => {
+    const searchText = `${getLocalizedText(product?.title)} ${product?.name || ""} ${product?.slug || ""}`.toLowerCase();
+    return matchTerms.some((term) => searchText.includes(term));
+  });
 
 const BUBBLES = Array.from({ length: 8 }, (_, idx) => {
   const sizes = [18, 24, 32, 40];
@@ -83,18 +148,9 @@ const getHeadline = (slide) => {
   return tt || "Trusted Pharmaceutical Exporter & Supplier Across India & Overseas.";
 };
 
-const BadgeIcon = ({ type }) => {
-  if (type === "handshake") {
-    return <FaHandshake className="w-[18px] h-[18px] text-ilmic-blue" />;
-  }
-  if (type === "service") {
-    return <FiHeart className="w-[18px] h-[18px] text-ilmic-blue" />;
-  }
-  return <FiShield className="w-[18px] h-[18px] text-ilmic-blue" />;
-};
-
 const TourismHero = ({
   slides = [],
+  showcaseProducts = [],
   slide,
   ctaPrimary,
   ctaSecondary,
@@ -103,7 +159,10 @@ const TourismHero = ({
 }) => {
   const heroSlides = slides.length ? slides : slide ? [slide] : [];
   const [current, setCurrent] = useState(0);
-  const [imgFallback, setImgFallback] = useState({});
+  const [extraProducts, setExtraProducts] = useState([]);
+  const [brokenImages, setBrokenImages] = useState({});
+  const [activeBrandIndex, setActiveBrandIndex] = useState(0);
+  const brandSwiperRef = useRef(null);
 
   const slideCount = heroSlides.length;
   const activeSlide = heroSlides[current] || heroSlides[0];
@@ -127,27 +186,74 @@ const TourismHero = ({
     return () => clearInterval(timer);
   }, [slideCount]);
 
+  useEffect(() => {
+    const initialPool = Array.isArray(showcaseProducts) ? showcaseProducts : [];
+    const missingAny = HERO_BRAND_SHOWCASE.some(
+      (def) => !findShowcaseProduct(initialPool, def.matchTerms),
+    );
+    if (!missingAny) return undefined;
+
+    let active = true;
+    ProductServices.getAllProducts({ limit: 80 })
+      .then((res) => {
+        if (!active) return;
+        const list = Array.isArray(res) ? res : res?.products || [];
+        if (list.length > 0) {
+          setExtraProducts(list);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [showcaseProducts]);
+
+  const brandSlides = useMemo(() => {
+    const pool = [
+      ...(Array.isArray(showcaseProducts) ? showcaseProducts : []),
+      ...extraProducts,
+    ];
+
+    return HERO_BRAND_SHOWCASE.map((def) => {
+      const matched = findShowcaseProduct(pool, def.matchTerms);
+      const rawCategory =
+        typeof matched?.category === "string"
+          ? matched.category
+          : getLocalizedText(matched?.category?.name) || "";
+      const categoryLabel =
+        rawCategory && rawCategory.toLowerCase() !== "hero products"
+          ? rawCategory
+          : def.fallbackCategory;
+      const imageSrc = hasExplicitProductImage(matched)
+        ? getProductImageSrc(matched)
+        : def.fallbackImage;
+
+      return {
+        key: def.key,
+        tabLabel: def.tabLabel,
+        title: getLocalizedText(matched?.title) || matched?.name || def.fallbackTitle,
+        slug: matched?.slug || def.fallbackSlug,
+        composition:
+          matched?.composition ||
+          getLocalizedText(matched?.description) ||
+          def.fallbackComposition,
+        category: categoryLabel,
+        dosageForm: matched?.dosageForm || matched?.form || def.fallbackForm,
+        strength:
+          getCleanBadgeStrength(matched?.strength || matched?.packaging || "") ||
+          def.fallbackStrength,
+        manufacturer: matched?.manufacturer || "ILMIC Health Care Pvt. Ltd.",
+        image: brokenImages[def.key] ? def.fallbackImage : imageSrc,
+        fallbackImage: def.fallbackImage,
+      };
+    });
+  }, [showcaseProducts, extraProducts, brokenImages]);
+
   if (!activeSlide) return null;
 
   const tel = (phone || "+91 88102 72080").replace(/\s/g, "");
   const headline = getHeadline(activeSlide);
-  const badge = activeSlide.badge || {
-    icon: "shield",
-    title: "Quality You Can Trust",
-    desc: "We ensure GMP-certified products with global quality standards.",
-  };
-
-  const getImageSrc = (item, idx) => {
-    if (imgFallback[idx] != null) return FALLBACK_IMAGES[imgFallback[idx]] || FALLBACK_IMAGES[0];
-    return item.bgImage || FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
-  };
-
-  const handleImgError = (idx) => {
-    setImgFallback((prev) => ({
-      ...prev,
-      [idx]: Math.min((prev[idx] ?? -1) + 1, FALLBACK_IMAGES.length - 1),
-    }));
-  };
 
   return (
     <section className="ilmic-ref-hero relative overflow-hidden bg-white">
@@ -284,13 +390,13 @@ const TourismHero = ({
           33% { transform: scale(1.08, 0.92) rotate(2deg); }
           66% { transform: scale(0.92, 1.08) rotate(-2deg); }
         }
-        .swiper {
+        .ilmic-hero-showcase-swiper.swiper {
           width: 100%;
           height: 100%;
-          position: absolute;
-          inset: 0;
+          position: relative;
+          inset: auto;
         }
-        .swiper-slide {
+        .ilmic-hero-showcase-swiper .swiper-slide {
           width: 100%;
           height: 100%;
           position: relative;
@@ -445,7 +551,7 @@ const TourismHero = ({
         ))}
       </div>
 
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 relative z-10 pt-5 sm:pt-6 pb-12 sm:pb-14 lg:pt-7 lg:pb-16">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 relative z-10 pt-4 sm:pt-5 pb-10 sm:pb-12 lg:pt-5 lg:pb-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-8 items-center">
           <div className="max-w-[560px] w-full order-2 lg:order-1">
             <div className="ilmic-hero-carousel__copy" key={`copy-${current}`}>
@@ -471,15 +577,19 @@ const TourismHero = ({
             </div>
 
             <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[12.5px] sm:text-[13.5px] font-semibold text-[#1a3a52] mb-5">
-              {(activeSlide.cities || "Pan-India Delivery · Global Export · 20+ Years Exp · 2,000+ Clients")
+              {(activeSlide.cities || "Global Supply · International Export · WHO-GMP Assured")
                 .split("·")
                 .map((label) => label.trim())
                 .filter(Boolean)
                 .map((label) => (
                   <span key={label} className="inline-flex items-center gap-1.5">
-                    {label.toLowerCase().includes("global") ? (
+                    {label.toLowerCase().includes("global") ||
+                    label.toLowerCase().includes("worldwide") ||
+                    label.toLowerCase().includes("export") ? (
                       <FiGlobe className="w-3.5 h-3.5 text-ilmic-blue" />
-                    ) : label.toLowerCase().includes("years") || label.toLowerCase().includes("client") ? (
+                    ) : label.toLowerCase().includes("years") ||
+                      label.toLowerCase().includes("client") ||
+                      label.toLowerCase().includes("who-gmp") ? (
                       <FiShield className="w-3.5 h-3.5 text-ilmic-blue" />
                     ) : (
                       <FiMapPin className="w-3.5 h-3.5 text-ilmic-blue" />
@@ -526,68 +636,187 @@ const TourismHero = ({
           </div>
 
           <div className="flex justify-center lg:justify-end order-1 lg:order-2 w-full">
-            <div className="relative w-full max-w-[540px] mx-auto lg:mx-0">
-              <div className="ilmic-ref-hero__frame relative">
+            <div className="relative w-full max-w-[545px] mx-auto lg:mx-0">
+              <div className="ilmic-ref-hero__frame ilmic-ref-hero__frame--compact relative">
                 <div className="ilmic-ref-hero__accent" aria-hidden />
 
-                <div className="ilmic-ref-hero__image-wrap">
+                <div className="ilmic-ref-hero__image-wrap ilmic-ref-hero__image-wrap--branded">
                   <Swiper
-                    modules={[Autoplay]}
+                    modules={[Autoplay, A11y]}
+                    onSwiper={(swiper) => {
+                      brandSwiperRef.current = swiper;
+                    }}
+                    onSlideChange={(swiper) => {
+                      setActiveBrandIndex(swiper.realIndex ?? 0);
+                    }}
                     autoplay={{
-                      delay: 4000,
+                      delay: 3800,
                       disableOnInteraction: false,
                       pauseOnMouseEnter: true,
                     }}
                     loop={true}
-                    speed={900}
-                    className="w-full h-full"
+                    speed={750}
+                    className="ilmic-hero-showcase-swiper w-full h-full"
                   >
-                    {SLIDER_IMAGES.map((src, idx) => (
-                      <SwiperSlide key={src} className="relative w-full h-full">
-                        <Image
-                          src={src}
-                          alt={`Pharmaceutical slide ${idx + 1}`}
-                          fill
-                          priority={idx === 0}
-                          loading={idx === 0 ? undefined : "lazy"}
-                          className="object-cover w-full h-full rounded-[inherit]"
-                          sizes="(max-w-7xl) 50vw, 100vw"
-                        />
+                    {brandSlides.map((item, idx) => (
+                      <SwiperSlide key={item.key} className="w-full h-full">
+                        <div className="h-full w-full flex flex-col justify-between gap-2 bg-gradient-to-br from-white via-[#F7FAFE] to-[#EAF3FC] pl-6 sm:pl-8 pr-3 sm:pr-4 py-2.5 sm:py-3">
+                          {/* Top ILMIC Company Branding Header */}
+                          <div className="shrink-0 flex items-center justify-between gap-2 pb-2 border-b border-[#E1EDF8]">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <img
+                                src={ILMIC_LOGO}
+                                alt="ILMIC Health Care Pvt. Ltd."
+                                className="!h-6 sm:!h-7 !w-auto max-w-[84px] object-contain shrink-0"
+                              />
+                              <div className="min-w-0 leading-tight border-l border-[#D5E4F3] pl-2">
+                                <p className="text-[10.5px] sm:text-[11.5px] font-extrabold text-[#0B2948] truncate">
+                                  ILMIC Health Care
+                                </p>
+                                <p className="text-[8px] sm:text-[8.5px] font-bold uppercase tracking-[0.13em] text-[#14599B] truncate">
+                                  Own-Brand Range
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8.5px] sm:text-[9px] font-bold uppercase tracking-[0.07em] bg-[#E8F2FC] text-[#0B2948] border border-[#C5DCF2]">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#14599B]" />
+                                {item.category}
+                              </span>
+                              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[8.5px] font-bold uppercase tracking-[0.06em] bg-white text-[#0B2948] border border-[#D5E5F2]">
+                                <FiShield className="w-2.5 h-2.5 text-[#14599B]" />
+                                WHO-GMP
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Center Packaging Pedestal */}
+                          <div className="flex-1 min-h-0 flex items-center justify-center">
+                            <Link
+                              href={`/product/${item.slug}`}
+                              className="relative w-full h-full rounded-xl bg-white border border-[#DFECF7] shadow-[0_4px_18px_-8px_rgba(20,89,155,0.12)] flex items-center justify-center p-1.5 sm:p-2 overflow-hidden group/box"
+                            >
+                              <div
+                                className="absolute inset-0 pointer-events-none"
+                                style={{
+                                  background:
+                                    "radial-gradient(circle at center, rgba(20,89,155,0.045) 0%, transparent 72%)",
+                                }}
+                                aria-hidden
+                              />
+                              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[8.5px] font-bold uppercase tracking-[0.1em] text-[#647D99] bg-[#F6FAFE] border border-[#E5EFF8] absolute top-2 left-2.5 z-10">
+                                ILMIC Flagship
+                              </span>
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold tracking-widest text-[#14599B] bg-[#F3F8FD] border border-[#DFECF7] absolute top-2 right-2.5 z-10">
+                                0{idx + 1} / 0{brandSlides.length}
+                              </span>
+
+                              {item.image ? (
+                                <img
+                                  src={item.image}
+                                  alt={`${item.title} — ${item.composition}`}
+                                  loading={idx === 0 ? "eager" : "lazy"}
+                                  onError={() => {
+                                    setBrokenImages((prev) => ({
+                                      ...prev,
+                                      [item.key]: true,
+                                    }));
+                                  }}
+                                  className="relative z-10 !w-auto !h-auto max-w-full max-h-[155px] sm:max-h-[182px] lg:max-h-[205px] !object-contain object-center transition-transform duration-500 ease-out group-hover/box:scale-[1.04]"
+                                />
+                              ) : (
+                                <div className="relative z-10 flex flex-col items-center justify-center text-[#14599B]/55 gap-1">
+                                  <FiPackage className="w-9 h-9 stroke-[1.5]" />
+                                  <span className="text-[11px] font-extrabold tracking-wide text-[#0B2948]">
+                                    {item.title}
+                                  </span>
+                                </div>
+                              )}
+                            </Link>
+                          </div>
+
+                          {/* Bottom Product Info Strip */}
+                          <div className="shrink-0 bg-white rounded-xl border border-[#DCE8F4] shadow-[0_4px_14px_-4px_rgba(11,41,72,0.08)] px-3 py-2 flex items-center justify-between gap-2.5">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-1.5 min-w-0">
+                                <h3 className="text-[13.5px] sm:text-[14.5px] font-extrabold text-[#0B2948] leading-tight truncate">
+                                  {item.title}
+                                </h3>
+                                {item.dosageForm && (
+                                  <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase tracking-wider bg-[#F3F8FD] text-[#0B2948] border border-[#DFECF7] shrink-0">
+                                    {item.dosageForm}
+                                  </span>
+                                )}
+                                {item.strength && (
+                                  <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[8.5px] font-bold uppercase tracking-wider bg-[#EBF4FC] text-[#14599B] border border-[#D2E4F5] shrink-0">
+                                    {item.strength}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-[11px] sm:text-[11.5px] text-[#5A7394] truncate mt-0.5 leading-snug">
+                                {item.composition}
+                              </p>
+                            </div>
+
+                            <Link
+                              href={`/product/${item.slug}`}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#14599B] hover:bg-[#0B2948] text-white text-[10.5px] font-bold tracking-wide transition-colors shadow-sm shrink-0 whitespace-nowrap"
+                            >
+                              <span>View</span>
+                              <FiArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                        </div>
                       </SwiperSlide>
                     ))}
                   </Swiper>
                 </div>
 
-                {activeSlide.theme === "handshake" && (
-                  <div className="ilmic-hero-carousel__handshake-float" aria-hidden>
-                    <FaHandshake />
-                  </div>
-                )}
+                {/* Minimal Dot & Arrow Indicators */}
+                <div className="mt-2 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => brandSwiperRef.current?.slidePrev()}
+                    aria-label="Previous ILMIC medicine slide"
+                    className="w-6 h-6 rounded-full bg-white/90 hover:bg-[#14599B] text-[#0B2948] hover:text-white border border-[#C8DDF0] flex items-center justify-center transition-colors shadow-sm"
+                  >
+                    <FiChevronLeft className="w-3.5 h-3.5" />
+                  </button>
 
-
-                <div
-                  className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-6 sm:right-auto z-20 bg-white rounded-xl shadow-[0_8px_30px_rgba(15,58,102,0.15)] border border-[#e8f0f6] px-4 py-3 sm:max-w-[240px] ilmic-hero-carousel__badge"
-                  key={`badge-${current}`}
-                >
-                  <div className="flex items-start gap-3">
-                    <div
-                      className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                        activeSlide.theme === "handshake"
-                          ? "bg-[#e8f4fa] ilmic-hero-carousel__badge-icon--shake"
-                          : "bg-[#e8f4fa]"
-                      }`}
-                    >
-                      <BadgeIcon type={badge.icon} />
-                    </div>
-                    <div>
-                      <p className="text-[13px] font-extrabold text-[#0c2d4a] leading-tight">
-                        {badge.title}
-                      </p>
-                      <p className="text-[10.5px] text-[#6b8499] mt-0.5 leading-snug">
-                        {badge.desc}
-                      </p>
-                    </div>
+                  <div className="flex items-center gap-1.5">
+                    {brandSlides.map((item, idx) => {
+                      const isActive = activeBrandIndex === idx;
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          aria-label={`Show ${item.title}`}
+                          onClick={() => {
+                            if (brandSwiperRef.current?.slideToLoop) {
+                              brandSwiperRef.current.slideToLoop(idx);
+                            } else {
+                              brandSwiperRef.current?.slideTo?.(idx);
+                            }
+                          }}
+                          className={`h-2 rounded-full transition-all duration-300 ${
+                            isActive
+                              ? "w-6 bg-[#14599B]"
+                              : "w-2 bg-[#B5CFE8] hover:bg-[#7AA7D6]"
+                          }`}
+                        />
+                      );
+                    })}
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => brandSwiperRef.current?.slideNext()}
+                    aria-label="Next ILMIC medicine slide"
+                    className="w-6 h-6 rounded-full bg-white/90 hover:bg-[#14599B] text-[#0B2948] hover:text-white border border-[#C8DDF0] flex items-center justify-center transition-colors shadow-sm"
+                  >
+                    <FiChevronRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             </div>

@@ -54,6 +54,7 @@ const Home = ({ heroProducts = [], moreProducts = [], services = [] }) => {
     <Layout title={settings?.seo?.title} description={settings?.seo?.description}>
       <TourismHero
         slides={heroSlides}
+        showcaseProducts={[...displayHero, ...displayMore]}
         ctaPrimary={settings?.hero?.ctaPrimary}
         ctaSecondary={settings?.hero?.ctaSecondary}
         onEnquiry={() => setGenericEnquiryOpen(true)}

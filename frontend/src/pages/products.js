@@ -233,8 +233,8 @@ const Products = ({ initialProducts, categories }) => {
         subtitle="Oncology, General Pharma & Surgical products — in our own brands. Exporting globally from Delhi, India."
         bgImage="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1600&q=80"
       />
-      <div className="min-h-screen bg-slate-50 pt-6 sm:pt-14 ilmic-products-page">
-        <div className="llmic-container pb-12 sm:pb-16">
+      <div className="min-h-screen bg-slate-50 pt-6 sm:pt-12 pb-7 sm:pb-8 ilmic-products-page">
+        <div className="llmic-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* ══════════════════════════════
                 SIDEBAR (Desktop Only)
@@ -509,7 +509,7 @@ const Products = ({ initialProducts, categories }) => {
               </div>
 
               {/* Ecommerce-style grid cards (enquiry based) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 xl:gap-6">
                 {currentItems.length > 0 ? (
                   currentItems.map((prod) => (
                     <IlmicProductCard
@@ -528,7 +528,7 @@ const Products = ({ initialProducts, categories }) => {
 
               {/* ── Pagination ── */}
               {totalPages > 1 && (
-                <div className="flex justify-center items-center gap-1 pt-2">
+                <div className="flex justify-center items-center gap-1.5 pt-4 sm:pt-6">
                   <button
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
@@ -571,61 +571,63 @@ const Products = ({ initialProducts, categories }) => {
                 </div>
               )}
 
-              {/* ── CTA Banner ── */}
-              <div className="mt-8 bg-slate-900 rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-md">
-                <div className="flex items-center gap-4 text-center sm:text-left">
-                  <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="w-6 h-6 text-white"
-                    >
-                      <rect
-                        x="3"
-                        y="4"
-                        width="18"
-                        height="16"
-                        rx="2"
-                        stroke="white"
-                        strokeWidth="1.5"
-                      />
-                      <path
-                        d="M7 9h10M7 13h6"
-                        stroke="white"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                      />
-                      <circle
-                        cx="18"
-                        cy="16"
-                        r="3"
-                        fill="white"
-                        opacity="0.3"
-                      />
-                      <path
-                        d="M17 16l1 1 1.5-1.5"
-                        stroke="white"
-                        strokeWidth="1"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-white font-extrabold text-base">
-                      Need Product Information?
-                    </h3>
-                    <p className="text-slate-300 text-[12px] font-medium mt-0.5">
-                      Our team will help with product availability, export documentation, and bulk order enquiries.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setGenericEnquiryOpen(true)}
-                  className="llmic-btn llmic-btn-coral flex-shrink-0 !px-6 !py-3"
-                >
-                  Send Enquiry Now
-                </button>
-              </div>
             </main>
+          </div>
+
+          {/* ── Full-Width Institutional CTA Banner ── */}
+          <div className="mt-8 sm:mt-9 bg-gradient-to-r from-[#0B2948] via-[#103A64] to-[#14599B] border border-[#1E5A9E]/35 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-[0_14px_34px_-10px_rgba(11,41,72,0.28)]">
+            <div className="flex items-center gap-4 text-center sm:text-left">
+              <div className="w-12 h-12 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center flex-shrink-0">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="w-6 h-6 text-white"
+                >
+                  <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="16"
+                    rx="2"
+                    stroke="white"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M7 9h10M7 13h6"
+                    stroke="white"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx="18"
+                    cy="16"
+                    r="3"
+                    fill="white"
+                    opacity="0.3"
+                  />
+                  <path
+                    d="M17 16l1 1 1.5-1.5"
+                    stroke="white"
+                    strokeWidth="1"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3 className="text-white font-extrabold text-base sm:text-lg tracking-tight">
+                  Need Product Information?
+                </h3>
+                <p className="text-[#D4E6F8] text-xs sm:text-[13px] font-medium mt-1 leading-relaxed">
+                  Our export team will assist with product availability, dossiers, documentation, and bulk order enquiries.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setGenericEnquiryOpen(true)}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F3F8FD] text-[#0B2948] text-xs sm:text-[13px] font-extrabold tracking-wide shadow-sm transition-all duration-200 flex-shrink-0 cursor-pointer"
+            >
+              Send Enquiry Now
+            </button>
           </div>
         </div>
       </div>

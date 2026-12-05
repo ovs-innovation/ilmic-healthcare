@@ -100,8 +100,8 @@ export const supplyBanners = [
     eyebrow: "Critical Care & Lifesaving",
     title: "ICU-grade medicines available",
     description:
-      "Critical care injectables, lifesaving emergency drugs and temperature-controlled specialty formulations pan-India.",
-    tags: ["Pan-India delivery", "Genuine stock", "24hr support"],
+      "Critical care injectables, lifesaving emergency drugs and temperature-controlled specialty formulations for global supply.",
+    tags: ["Global supply", "Genuine stock", "24hr support"],
     linkUrl: "/products?category=Critical Care Medicines",
     enquiryLabel: "Enquire Now",
   },
@@ -184,8 +184,8 @@ export const credentials = [
   { icon: "FiShield", title: "CDSCO Compliant", description: "Licensed wholesale distribution" },
   { icon: "FiAward", title: "GDP Practices", description: "Good distribution standards" },
   { icon: "FiTruck", title: "Cold Chain", description: "Temperature-controlled logistics" },
-  { icon: "FiGlobe", title: "Pan-India Supply", description: "Noida, Delhi NCR & nationwide" },
+  { icon: "FiGlobe", title: "Global Supply", description: "Worldwide & export distribution" },
 ];
 
 export const serviceCities =
-  "Noida | Delhi NCR | Mumbai | Lucknow | Kolkata | Patna | Chandigarh | Pan-India";
+  "India HQ | Dubai | Africa | CIS Countries | Global Supply";
