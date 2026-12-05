@@ -601,14 +601,13 @@ const TourismHero = ({
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5">
               {ctaPrimary && (
-                <button
-                  type="button"
-                  onClick={onEnquiry}
+                <Link
+                  href={ctaPrimary.link || "/products"}
                   className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-lg bg-ilmic-blue text-white text-[13.5px] font-bold hover:bg-ilmic-blue/90 w-full sm:w-auto shadow-sm"
                 >
                   <FiSend className="w-4 h-4" />
                   {ctaPrimary.text}
-                </button>
+                </Link>
               )}
               {ctaSecondary && (
                 <button
