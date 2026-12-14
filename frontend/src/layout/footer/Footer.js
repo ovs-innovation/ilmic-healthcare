@@ -120,13 +120,20 @@ const Footer = () => {
         </div>
 
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ilmic-muted">
-          <p>{footer.copyright || `© ${new Date().getFullYear()} ILMIC Health Care Pvt. Ltd. All rights reserved.`}</p>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="text-center sm:text-left">
+            {footer.copyright || `© ${new Date().getFullYear()} ILMIC Health Care Pvt. Ltd. All rights reserved.`}
+          </p>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-3 gap-y-1">
             <Link href="/privacy-policy" className="hover:text-ilmic-blue transition-colors">Privacy</Link>
             <span className="text-ilmic-border">|</span>
             <Link href="/terms-and-conditions" className="hover:text-ilmic-blue transition-colors">Terms</Link>
             <span className="text-ilmic-border">|</span>
             <Link href="/legal-disclaimer" className="hover:text-ilmic-blue transition-colors">Disclaimer</Link>
+            <span className="text-ilmic-border">|</span>
+            <span className="text-[11px] tracking-[0.03em] text-ilmic-muted">
+              Developed by{" "}
+              <span className="font-semibold text-ilmic-blue">VastoraTech</span>
+            </span>
           </div>
         </div>
       </div>
